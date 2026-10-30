@@ -3,7 +3,12 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import app from "../src/app";
 import prisma from "../src/lib/prisma";
-import { TEST_PASSWORD, cleanupTestUsers, uniqueEmail } from "./helpers";
+import {
+  TEST_PASSWORD,
+  cleanupTestUsers,
+  roleTestApp,
+  uniqueEmail,
+} from "./helpers";
 
 const register = (email: string) =>
   request(app)
@@ -28,24 +33,24 @@ describe("authentication reads the database on every request", () => {
     const { body } = await login(email);
     const token = body.data.token;
 
-    const before = await request(app)
-      .get("/api/auth/admin-test")
+    const before = await request(roleTestApp)
+      .get("/admin-only")
       .set("Authorization", `Bearer ${token}`);
 
     expect(before.status).toBe(403);
 
     await prisma.user.update({ where: { email }, data: { role: "ADMIN" } });
 
-    const promoted = await request(app)
-      .get("/api/auth/admin-test")
+    const promoted = await request(roleTestApp)
+      .get("/admin-only")
       .set("Authorization", `Bearer ${token}`);
 
     expect(promoted.status).toBe(200);
 
     await prisma.user.update({ where: { email }, data: { role: "VIEWER" } });
 
-    const demoted = await request(app)
-      .get("/api/auth/admin-test")
+    const demoted = await request(roleTestApp)
+      .get("/admin-only")
       .set("Authorization", `Bearer ${token}`);
 
     expect(demoted.status).toBe(403);
@@ -62,8 +67,8 @@ describe("authentication reads the database on every request", () => {
       process.env.JWT_SECRET!
     );
 
-    const res = await request(app)
-      .get("/api/auth/admin-test")
+    const res = await request(roleTestApp)
+      .get("/admin-only")
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(403);
@@ -80,6 +85,22 @@ describe("authentication reads the database on every request", () => {
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(401);
+  });
+});
+
+describe("no leftover test endpoints", () => {
+  it("does not ship an admin test route in the real API", async () => {
+    const email = uniqueEmail("leftover");
+    await register(email);
+    const { body } = await login(email);
+
+    const signedIn = await request(app)
+      .get("/api/auth/admin-test")
+      .set("Authorization", `Bearer ${body.data.token}`);
+    const signedOut = await request(app).get("/api/auth/admin-test");
+
+    expect(signedIn.status).toBe(404);
+    expect(signedOut.status).toBe(404);
   });
 });
 

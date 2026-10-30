@@ -1,6 +1,8 @@
+import express from "express";
 import request from "supertest";
 import app from "../src/app";
 import prisma from "../src/lib/prisma";
+import { authenticate, authorize } from "../src/middleware/auth.middleware";
 
 export const TEST_PASSWORD = "TestPassw0rd!";
 
@@ -24,6 +26,19 @@ export async function cleanupTestUsers() {
   // Cascades to connections, resources, findings and remediations.
   await prisma.user.deleteMany({ where: { id: { in: ids } } });
 }
+
+/* ---------- role checks ---------- */
+
+// A tiny app with one admin-only route. It lets tests check the real
+// authenticate and authorize middleware without a test endpoint in the API.
+export const roleTestApp = express().get(
+  "/admin-only",
+  authenticate,
+  authorize("ADMIN"),
+  (_req, res) => {
+    res.json({ success: true });
+  }
+);
 
 /* ---------- API helpers ---------- */
 

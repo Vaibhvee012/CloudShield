@@ -3,7 +3,12 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import app from "../src/app";
 import prisma from "../src/lib/prisma";
-import { TEST_PASSWORD, cleanupTestUsers, uniqueEmail } from "./helpers";
+import {
+  TEST_PASSWORD,
+  cleanupTestUsers,
+  roleTestApp,
+  uniqueEmail,
+} from "./helpers";
 
 const register = (
   email: string,
@@ -263,8 +268,8 @@ describe("protected routes", () => {
     await register(email);
     const { body } = await login(email);
 
-    const res = await request(app)
-      .get("/api/auth/admin-test")
+    const res = await request(roleTestApp)
+      .get("/admin-only")
       .set("Authorization", `Bearer ${body.data.token}`);
 
     expect(res.status).toBe(403);

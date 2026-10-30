@@ -6,7 +6,6 @@ import {
 import {
   authenticate,
   AuthRequest,
-  authorize,
 } from "../middleware/auth.middleware";
 import {
   loginRateLimiter,
@@ -26,18 +25,5 @@ router.get("/me", authenticate, (req: AuthRequest, res: Response) => {
     user: req.user,
   });
 });
-
-router.get(
-  "/admin-test",
-  authenticate,
-  authorize("ADMIN"),
-  (req: AuthRequest, res: Response) => {
-    res.json({
-      success: true,
-      message: "Admin access granted",
-      user: req.user,
-    });
-  }
-);
 
 export default router;
