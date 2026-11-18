@@ -143,6 +143,7 @@ export const AWSConnectionScalarFieldEnum = {
   userId: 'userId',
   accountId: 'accountId',
   roleArn: 'roleArn',
+  externalId: 'externalId',
   region: 'region',
   status: 'status',
   lastSyncAt: 'lastSyncAt',

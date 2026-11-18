@@ -18,6 +18,11 @@ const Connect = () => {
   const [accountId, setAccountId] = useState("");
   const [roleArn, setRoleArn] = useState("");
   const [region, setRegion] = useState("ap-south-1");
+  const [externalId] = useState(() =>
+    typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `cloudshield-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  );
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -31,7 +36,7 @@ const Connect = () => {
     setSuccess("");
 
     try {
-      await connectAWS({ accountId, roleArn, region });
+      await connectAWS({ accountId, roleArn, region, externalId });
 
       setSuccess("AWS account connected successfully.");
     } catch (err) {
@@ -130,6 +135,36 @@ const Connect = () => {
               <p className="mt-1.5 text-xs text-gray-500">
                 The IAM role CloudShield will assume to monitor your AWS
                 resources.
+              </p>
+            </div>
+
+            {/* External ID */}
+            <div>
+              <label
+                htmlFor="externalId"
+                className="mb-2 block text-sm font-medium text-gray-300"
+              >
+                AWS External ID
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id="externalId"
+                  type="text"
+                  value={externalId}
+                  readOnly
+                  className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-3 font-mono text-xs text-gray-300 outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => void navigator.clipboard?.writeText(externalId)}
+                  className="rounded-lg border border-white/10 px-3 py-2 text-xs text-gray-300 transition hover:border-[#8B5CF6]/30 hover:text-white"
+                >
+                  Copy
+                </button>
+              </div>
+              <p className="mt-1.5 text-xs text-gray-500">
+                Add this External ID to the IAM role trust policy. It protects
+                your account from confused-deputy role assumption.
               </p>
             </div>
 

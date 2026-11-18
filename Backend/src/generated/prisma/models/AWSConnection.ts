@@ -29,6 +29,7 @@ export type AWSConnectionMinAggregateOutputType = {
   userId: string | null
   accountId: string | null
   roleArn: string | null
+  externalId: string | null
   region: string | null
   status: string | null
   lastSyncAt: Date | null
@@ -41,6 +42,7 @@ export type AWSConnectionMaxAggregateOutputType = {
   userId: string | null
   accountId: string | null
   roleArn: string | null
+  externalId: string | null
   region: string | null
   status: string | null
   lastSyncAt: Date | null
@@ -53,6 +55,7 @@ export type AWSConnectionCountAggregateOutputType = {
   userId: number
   accountId: number
   roleArn: number
+  externalId: number
   region: number
   status: number
   lastSyncAt: number
@@ -67,6 +70,7 @@ export type AWSConnectionMinAggregateInputType = {
   userId?: true
   accountId?: true
   roleArn?: true
+  externalId?: true
   region?: true
   status?: true
   lastSyncAt?: true
@@ -79,6 +83,7 @@ export type AWSConnectionMaxAggregateInputType = {
   userId?: true
   accountId?: true
   roleArn?: true
+  externalId?: true
   region?: true
   status?: true
   lastSyncAt?: true
@@ -91,6 +96,7 @@ export type AWSConnectionCountAggregateInputType = {
   userId?: true
   accountId?: true
   roleArn?: true
+  externalId?: true
   region?: true
   status?: true
   lastSyncAt?: true
@@ -176,6 +182,7 @@ export type AWSConnectionGroupByOutputType = {
   userId: string
   accountId: string
   roleArn: string
+  externalId: string | null
   region: string
   status: string
   lastSyncAt: Date | null
@@ -209,6 +216,7 @@ export type AWSConnectionWhereInput = {
   userId?: Prisma.StringFilter<"AWSConnection"> | string
   accountId?: Prisma.StringFilter<"AWSConnection"> | string
   roleArn?: Prisma.StringFilter<"AWSConnection"> | string
+  externalId?: Prisma.StringNullableFilter<"AWSConnection"> | string | null
   region?: Prisma.StringFilter<"AWSConnection"> | string
   status?: Prisma.StringFilter<"AWSConnection"> | string
   lastSyncAt?: Prisma.DateTimeNullableFilter<"AWSConnection"> | Date | string | null
@@ -224,6 +232,7 @@ export type AWSConnectionOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   roleArn?: Prisma.SortOrder
+  externalId?: Prisma.SortOrderInput | Prisma.SortOrder
   region?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -243,6 +252,7 @@ export type AWSConnectionWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"AWSConnection"> | string
   accountId?: Prisma.StringFilter<"AWSConnection"> | string
   roleArn?: Prisma.StringFilter<"AWSConnection"> | string
+  externalId?: Prisma.StringNullableFilter<"AWSConnection"> | string | null
   region?: Prisma.StringFilter<"AWSConnection"> | string
   status?: Prisma.StringFilter<"AWSConnection"> | string
   lastSyncAt?: Prisma.DateTimeNullableFilter<"AWSConnection"> | Date | string | null
@@ -258,6 +268,7 @@ export type AWSConnectionOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   roleArn?: Prisma.SortOrder
+  externalId?: Prisma.SortOrderInput | Prisma.SortOrder
   region?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -276,6 +287,7 @@ export type AWSConnectionScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"AWSConnection"> | string
   accountId?: Prisma.StringWithAggregatesFilter<"AWSConnection"> | string
   roleArn?: Prisma.StringWithAggregatesFilter<"AWSConnection"> | string
+  externalId?: Prisma.StringNullableWithAggregatesFilter<"AWSConnection"> | string | null
   region?: Prisma.StringWithAggregatesFilter<"AWSConnection"> | string
   status?: Prisma.StringWithAggregatesFilter<"AWSConnection"> | string
   lastSyncAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AWSConnection"> | Date | string | null
@@ -287,6 +299,7 @@ export type AWSConnectionCreateInput = {
   id?: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -302,6 +315,7 @@ export type AWSConnectionUncheckedCreateInput = {
   userId: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -315,6 +329,7 @@ export type AWSConnectionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -330,6 +345,7 @@ export type AWSConnectionUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -344,6 +360,7 @@ export type AWSConnectionCreateManyInput = {
   userId: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -355,6 +372,7 @@ export type AWSConnectionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -367,6 +385,7 @@ export type AWSConnectionUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -399,6 +418,7 @@ export type AWSConnectionCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   roleArn?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   region?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncAt?: Prisma.SortOrder
@@ -411,6 +431,7 @@ export type AWSConnectionMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   roleArn?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   region?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncAt?: Prisma.SortOrder
@@ -423,6 +444,7 @@ export type AWSConnectionMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   accountId?: Prisma.SortOrder
   roleArn?: Prisma.SortOrder
+  externalId?: Prisma.SortOrder
   region?: Prisma.SortOrder
   status?: Prisma.SortOrder
   lastSyncAt?: Prisma.SortOrder
@@ -512,6 +534,7 @@ export type AWSConnectionCreateWithoutResourcesInput = {
   id?: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -526,6 +549,7 @@ export type AWSConnectionUncheckedCreateWithoutResourcesInput = {
   userId: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -554,6 +578,7 @@ export type AWSConnectionUpdateWithoutResourcesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -568,6 +593,7 @@ export type AWSConnectionUncheckedUpdateWithoutResourcesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -580,6 +606,7 @@ export type AWSConnectionCreateWithoutFindingsInput = {
   id?: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -594,6 +621,7 @@ export type AWSConnectionUncheckedCreateWithoutFindingsInput = {
   userId: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -622,6 +650,7 @@ export type AWSConnectionUpdateWithoutFindingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -636,6 +665,7 @@ export type AWSConnectionUncheckedUpdateWithoutFindingsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -648,6 +678,7 @@ export type AWSConnectionCreateWithoutUserInput = {
   id?: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -661,6 +692,7 @@ export type AWSConnectionUncheckedCreateWithoutUserInput = {
   id?: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -704,6 +736,7 @@ export type AWSConnectionScalarWhereInput = {
   userId?: Prisma.StringFilter<"AWSConnection"> | string
   accountId?: Prisma.StringFilter<"AWSConnection"> | string
   roleArn?: Prisma.StringFilter<"AWSConnection"> | string
+  externalId?: Prisma.StringNullableFilter<"AWSConnection"> | string | null
   region?: Prisma.StringFilter<"AWSConnection"> | string
   status?: Prisma.StringFilter<"AWSConnection"> | string
   lastSyncAt?: Prisma.DateTimeNullableFilter<"AWSConnection"> | Date | string | null
@@ -715,6 +748,7 @@ export type AWSConnectionCreateManyUserInput = {
   id?: string
   accountId: string
   roleArn: string
+  externalId?: string | null
   region: string
   status?: string
   lastSyncAt?: Date | string | null
@@ -726,6 +760,7 @@ export type AWSConnectionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -739,6 +774,7 @@ export type AWSConnectionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -752,6 +788,7 @@ export type AWSConnectionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accountId?: Prisma.StringFieldUpdateOperationsInput | string
   roleArn?: Prisma.StringFieldUpdateOperationsInput | string
+  externalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   region?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -804,6 +841,7 @@ export type AWSConnectionSelect<ExtArgs extends runtime.Types.Extensions.Interna
   userId?: boolean
   accountId?: boolean
   roleArn?: boolean
+  externalId?: boolean
   region?: boolean
   status?: boolean
   lastSyncAt?: boolean
@@ -820,6 +858,7 @@ export type AWSConnectionSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   userId?: boolean
   accountId?: boolean
   roleArn?: boolean
+  externalId?: boolean
   region?: boolean
   status?: boolean
   lastSyncAt?: boolean
@@ -833,6 +872,7 @@ export type AWSConnectionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   userId?: boolean
   accountId?: boolean
   roleArn?: boolean
+  externalId?: boolean
   region?: boolean
   status?: boolean
   lastSyncAt?: boolean
@@ -846,6 +886,7 @@ export type AWSConnectionSelectScalar = {
   userId?: boolean
   accountId?: boolean
   roleArn?: boolean
+  externalId?: boolean
   region?: boolean
   status?: boolean
   lastSyncAt?: boolean
@@ -853,7 +894,7 @@ export type AWSConnectionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AWSConnectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "accountId" | "roleArn" | "region" | "status" | "lastSyncAt" | "createdAt" | "updatedAt", ExtArgs["result"]["aWSConnection"]>
+export type AWSConnectionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "accountId" | "roleArn" | "externalId" | "region" | "status" | "lastSyncAt" | "createdAt" | "updatedAt", ExtArgs["result"]["aWSConnection"]>
 export type AWSConnectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   resources?: boolean | Prisma.AWSConnection$resourcesArgs<ExtArgs>
@@ -879,6 +920,7 @@ export type $AWSConnectionPayload<ExtArgs extends runtime.Types.Extensions.Inter
     userId: string
     accountId: string
     roleArn: string
+    externalId: string | null
     region: string
     status: string
     lastSyncAt: Date | null
@@ -1314,6 +1356,7 @@ export interface AWSConnectionFieldRefs {
   readonly userId: Prisma.FieldRef<"AWSConnection", 'String'>
   readonly accountId: Prisma.FieldRef<"AWSConnection", 'String'>
   readonly roleArn: Prisma.FieldRef<"AWSConnection", 'String'>
+  readonly externalId: Prisma.FieldRef<"AWSConnection", 'String'>
   readonly region: Prisma.FieldRef<"AWSConnection", 'String'>
   readonly status: Prisma.FieldRef<"AWSConnection", 'String'>
   readonly lastSyncAt: Prisma.FieldRef<"AWSConnection", 'DateTime'>

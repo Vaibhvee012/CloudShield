@@ -75,6 +75,7 @@ describe("requests", () => {
       accountId: "123456789012",
       roleArn: "arn:aws:iam::123456789012:role/Test",
       region: "us-east-1",
+      externalId: "cloudshield-test-external-id",
     };
 
     await connectAWS(connection);

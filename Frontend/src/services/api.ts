@@ -132,6 +132,7 @@ export const connectAWS = (connection: {
   accountId: string;
   roleArn: string;
   region: string;
+  externalId?: string;
 }) =>
   request("/aws/connect", "Failed to connect AWS account", {
     method: "POST",
