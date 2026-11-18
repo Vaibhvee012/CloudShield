@@ -141,6 +141,13 @@ export const connectAWS = (connection: {
 export const getAWSConnections = () =>
   request("/aws/connections", "Failed to fetch AWS connections");
 
+export const disconnectAWSConnection = (connectionId: string) =>
+  request(
+    `/aws/connections/${encodeURIComponent(connectionId)}`,
+    "Failed to disconnect AWS account",
+    { method: "DELETE" }
+  );
+
 // ===============================
 // AI
 // ===============================

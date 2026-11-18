@@ -5,6 +5,7 @@ import {
   TOKEN_KEY,
   USER_KEY,
   connectAWS,
+  disconnectAWSConnection,
   getAuditLogs,
   getFindings,
   navigation,
@@ -84,6 +85,17 @@ describe("requests", () => {
     expect(init.method).toBe("POST");
     expect(init.headers["Content-Type"]).toBe("application/json");
     expect(JSON.parse(init.body ?? "{}")).toEqual(connection);
+  });
+
+  it("disconnects the selected AWS connection", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ success: true }));
+
+    await disconnectAWSConnection("connection-123");
+
+    const [url, init] = lastCall();
+
+    expect(url).toMatch(/\/aws\/connections\/connection-123$/);
+    expect(init.method).toBe("DELETE");
   });
 
   it("builds the audit log query from the filters that are set", async () => {

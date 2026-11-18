@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   Bell,
@@ -8,11 +8,15 @@ import {
   Palette,
   Settings as SettingsIcon,
   Shield,
+  Trash2,
   User,
 } from "lucide-react";
 
 import { useApiData } from "../hooks/useApiData";
-import { getAWSConnections } from "../services/api";
+import {
+  disconnectAWSConnection,
+  getAWSConnections,
+} from "../services/api";
 
 interface AWSConnectionRow {
   id: string;
@@ -38,6 +42,14 @@ const formatDate = (iso: string) => {
 
 function Settings() {
   const storedUser = localStorage.getItem("cloudshield_user");
+  const [confirmConnectionId, setConfirmConnectionId] = useState<
+    string | null
+  >(null);
+  const [disconnectingId, setDisconnectingId] = useState<string | null>(
+    null
+  );
+  const [disconnectError, setDisconnectError] = useState("");
+  const [disconnectSuccess, setDisconnectSuccess] = useState("");
 
   let user = null;
 
@@ -65,6 +77,27 @@ function Settings() {
     getAWSConnections,
     "Failed to load AWS connections"
   );
+
+  const handleDisconnect = async (connectionId: string) => {
+    setDisconnectingId(connectionId);
+    setDisconnectError("");
+    setDisconnectSuccess("");
+
+    try {
+      await disconnectAWSConnection(connectionId);
+      setConfirmConnectionId(null);
+      setDisconnectSuccess("AWS account disconnected successfully.");
+      reloadConnections();
+    } catch (error) {
+      setDisconnectError(
+        error instanceof Error
+          ? error.message
+          : "Failed to disconnect AWS account."
+      );
+    } finally {
+      setDisconnectingId(null);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -169,6 +202,16 @@ function Settings() {
           </div>
         ) : (
           <div className="divide-y divide-white/5">
+            {disconnectSuccess && (
+              <p className="px-6 pt-5 text-sm text-green-400">
+                {disconnectSuccess}
+              </p>
+            )}
+            {disconnectError && (
+              <p className="px-6 pt-5 text-sm text-red-400">
+                {disconnectError}
+              </p>
+            )}
             {connections.map((connection) => (
               <div
                 key={connection.id}
@@ -196,11 +239,49 @@ function Settings() {
                   </p>
                 </div>
 
-                <p className="text-xs text-gray-500">
-                  {connection.lastSyncAt
-                    ? `Last scan ${formatDate(connection.lastSyncAt)}`
-                    : "Not scanned yet"}
-                </p>
+                <div className="flex items-center gap-3">
+                  <p className="text-xs text-gray-500">
+                    {connection.lastSyncAt
+                      ? `Last scan ${formatDate(connection.lastSyncAt)}`
+                      : "Not scanned yet"}
+                  </p>
+
+                  {confirmConnectionId === connection.id ? (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleDisconnect(connection.id)}
+                        disabled={disconnectingId === connection.id}
+                        className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-medium text-red-300 transition hover:bg-red-500/15 disabled:opacity-60"
+                      >
+                        {disconnectingId === connection.id
+                          ? "Disconnecting..."
+                          : "Confirm"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmConnectionId(null)}
+                        disabled={disconnectingId === connection.id}
+                        className="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-gray-400 transition hover:text-white disabled:opacity-60"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDisconnectError("");
+                        setDisconnectSuccess("");
+                        setConfirmConnectionId(connection.id);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-gray-400 transition hover:border-red-500/30 hover:text-red-300"
+                    >
+                      <Trash2 size={13} />
+                      Disconnect
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
