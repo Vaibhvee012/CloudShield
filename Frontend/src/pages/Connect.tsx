@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Link2, ShieldCheck } from "lucide-react";
 import { connectAWS } from "../services/api";
 import ConnectHelp from "../components/ConnectHelp";
@@ -204,7 +205,13 @@ const Connect = () => {
 
             {success && (
               <div className="rounded-lg border border-green-500/20 bg-green-500/10 px-4 py-3 text-sm text-green-400">
-                {success}
+                <p>{success}</p>
+                <Link
+                  to="/dashboard"
+                  className="mt-2 inline-block font-medium text-green-300 underline underline-offset-4 hover:text-green-200"
+                >
+                  Open dashboard
+                </Link>
               </div>
             )}
 
