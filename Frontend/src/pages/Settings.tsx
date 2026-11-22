@@ -4,7 +4,6 @@ import {
   Bell,
   Cloud,
   KeyRound,
-  Lock,
   Palette,
   Settings as SettingsIcon,
   Shield,
@@ -223,21 +222,14 @@ function Settings() {
           </div>
         </div>
 
-        <div className="divide-y divide-white/5">
-          <SettingRow
-            icon={<Lock size={17} />}
-            title="Password"
-            description="Changing your password from within CloudShield is not available yet."
-            status="Not available yet"
-          />
-
-          <SettingRow
-            icon={<KeyRound size={17} />}
-            title="Sessions"
-            description="You stay signed in for up to 24 hours, then you are asked to sign in again."
-            status="24 hour sessions"
-          />
-        </div>
+     <div className="divide-y divide-white/5">
+  <SettingRow
+    icon={<KeyRound size={17} />}
+    title="Sessions"
+    description="You stay signed in for up to 24 hours, then you are asked to sign in again."
+    status="24 hour sessions"
+  />
+</div>
       </section>
 
       {/* Notifications */}
