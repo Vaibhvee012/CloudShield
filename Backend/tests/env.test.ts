@@ -51,19 +51,8 @@ describe("validateEnvironment", () => {
   });
 
   it("reports missing variables", () => {
-    delete process.env.DATABASE_URL;
-
-    expect(() => validateEnvironment()).toThrow(/DATABASE_URL/);
-  });
-
-  it("does not require static AWS keys or region at boot", () => {
-    delete process.env.AWS_ACCESS_KEY_ID;
-    delete process.env.AWS_SECRET_ACCESS_KEY;
     delete process.env.AWS_REGION;
-    process.env.JWT_SECRET = "x".repeat(40);
-    process.env.GEMINI_API_KEY = "test-gemini-key";
-    process.env.DATABASE_URL = "postgresql://localhost/cloudshield_test";
 
-    expect(() => validateEnvironment()).not.toThrow();
+    expect(() => validateEnvironment()).toThrow(/AWS_REGION/);
   });
 });

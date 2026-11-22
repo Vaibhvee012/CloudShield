@@ -2,6 +2,9 @@ const requiredEnvVariables = [
   "DATABASE_URL",
   "JWT_SECRET",
   "GEMINI_API_KEY",
+  "AWS_ACCESS_KEY_ID",
+  "AWS_SECRET_ACCESS_KEY",
+  "AWS_REGION",
 ];
 
 const MIN_JWT_SECRET_LENGTH = 32;

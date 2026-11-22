@@ -11,13 +11,11 @@ import { IAMClient } from "@aws-sdk/client-iam";
 interface AWSConnectionInput {
   roleArn: string;
   region: string;
-  externalId?: string;
 }
 
 const getTemporaryCredentials = async ({
   roleArn,
   region,
-  externalId,
 }: AWSConnectionInput) => {
   const stsClient = new STSClient({
     region,
@@ -27,7 +25,6 @@ const getTemporaryCredentials = async ({
     RoleArn: roleArn,
     RoleSessionName: `cloudshield-${Date.now()}`,
     DurationSeconds: 900,
-    ExternalId: externalId,
   });
 
   const assumeRoleResponse = await stsClient.send(assumeRoleCommand);
@@ -52,12 +49,10 @@ const getTemporaryCredentials = async ({
 export const assumeAWSRole = async ({
   roleArn,
   region,
-  externalId,
 }: AWSConnectionInput) => {
   const credentials = await getTemporaryCredentials({
     roleArn,
     region,
-    externalId,
   });
 
   const assumedRoleSTSClient = new STSClient({
@@ -79,12 +74,10 @@ export const assumeAWSRole = async ({
 export const getAWSClientsFromConnection = async ({
   roleArn,
   region,
-  externalId,
 }: AWSConnectionInput) => {
   const credentials = await getTemporaryCredentials({
     roleArn,
     region,
-    externalId,
   });
 
   return {

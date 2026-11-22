@@ -3,7 +3,6 @@ import { z } from "zod";
 import prisma from "../lib/prisma";
 import { AuthRequest } from "../middleware/auth.middleware";
 import { assumeAWSRole } from "../services/awsConnectionService";
-import { randomUUID } from "crypto";
 import { audit, AuditAction } from "../lib/auditLog";
 
 const connectAWSSchema = z.object({
@@ -16,10 +15,6 @@ const connectAWSSchema = z.object({
     "Invalid IAM Role ARN"
   ),
   region: z.string().trim().min(1, "AWS region is required"),
-  externalId: z.string().regex(
-    /^[A-Za-z0-9+=,.@:/-]{8,128}$/,
-    "Invalid AWS External ID"
-  ).optional(),
 });
 
 export const connectAWS = async (
@@ -50,10 +45,9 @@ export const connectAWS = async (
     }
 
     const { accountId, roleArn, region } = validation.data;
-    const externalId = validation.data.externalId ?? randomUUID();
 
     // Verify AWS access before saving the connection.
-    const identity = await assumeAWSRole({ roleArn, region, externalId });
+    const identity = await assumeAWSRole({ roleArn, region });
 
     if (!identity.accountId) {
       await audit(req, AuditAction.AWS_CONNECT, "FAILURE", {
@@ -89,7 +83,6 @@ export const connectAWS = async (
       },
       update: {
         roleArn,
-        externalId,
         region,
         status: "CONNECTED",
       },
@@ -97,7 +90,6 @@ export const connectAWS = async (
         userId: req.user.userId,
         accountId,
         roleArn,
-        externalId,
         region,
         status: "CONNECTED",
       },
@@ -119,7 +111,6 @@ export const connectAWS = async (
       data: {
         id: connection.id,
         accountId: connection.accountId,
-        externalId: connection.externalId,
         region: connection.region,
         status: connection.status,
         lastSyncAt: connection.lastSyncAt,

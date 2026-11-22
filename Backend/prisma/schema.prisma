@@ -84,7 +84,6 @@ model AWSConnection {
   userId     String
   accountId  String
   roleArn    String
-  externalId String?
   region     String
   status     String    @default("CONNECTED")
   lastSyncAt DateTime?

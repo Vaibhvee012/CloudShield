@@ -1,26 +1,26 @@
 import { Link, NavLink } from "react-router-dom";
 import { signOut } from "../services/api";
 
-const ShieldIcon = () => (
+const ShieldIcon = ({ size = 22 }: { size?: number }) => (
   <svg
-    width="22"
-    height="22"
+    width={size}
+    height={size}
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#fff"
+    stroke="currentColor"
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
-    <path d="M9 12l2 2 4-4" />
+    <path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z" />
+    <path d="m9 12 2 2 4-4" />
   </svg>
 );
 
 const ArrowIcon = () => (
   <svg
-    width="16"
-    height="16"
+    width="15"
+    height="15"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -32,98 +32,271 @@ const ArrowIcon = () => (
   </svg>
 );
 
-const linkClass = ({ isActive }: { isActive: boolean }) =>
-  isActive ? "active" : undefined;
-
 export default function PublicNav() {
-  // Presence check only. The API still validates the token on every request.
   const isLoggedIn = Boolean(localStorage.getItem("cloudshield_token"));
 
   return (
-    <header className="pn">
-      <style>{css}</style>
+    <>
+      <style>{`
+        .public-nav {
+          position: relative;
+          z-index: 20;
+          width: 100%;
+          padding: 18px 6%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 28px;
+          background: rgba(8, 7, 13, 0.55);
+          border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+        }
 
-      <div className="pn-in">
-        <div className="pn-l">
-          <Link to="/" className="pn-logo" aria-label="CloudShield home">
-            <span className="pn-mark">
-              <ShieldIcon />
-            </span>
-            <span className="pn-brand">CloudShield</span>
-          </Link>
+        .public-brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 11px;
+          text-decoration: none;
+          color: #fff;
+          flex-shrink: 0;
+        }
 
-          <nav className="pn-links" aria-label="Main">
-            <NavLink to="/platform" className={linkClass}>
-              Platform
-            </NavLink>
-            <NavLink to="/security" className={linkClass}>
-              Security
-            </NavLink>
-            <NavLink to="/docs" className={linkClass}>
-              Documentation
-            </NavLink>
-          </nav>
+        .public-brand-icon {
+          width: 39px;
+          height: 39px;
+          display: grid;
+          place-items: center;
+          color: #fff;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #9b72ff, #6d3fe8);
+          box-shadow: 0 4px 22px rgba(139, 92, 246, 0.35);
+        }
+
+        .public-brand-name {
+          font-size: 18px;
+          font-weight: 700;
+          letter-spacing: -0.6px;
+        }
+
+        .public-brand-name span {
+          color: #a78bfa;
+        }
+
+        .public-nav-links {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 34px;
+        }
+
+        .public-nav-link {
+          position: relative;
+          padding: 8px 0;
+          color: #a9a1bc;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 500;
+          transition: color 180ms ease;
+        }
+
+        .public-nav-link:hover,
+        .public-nav-link.active {
+          color: #fff;
+        }
+
+        .public-nav-link::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 1px;
+          height: 2px;
+          border-radius: 4px;
+          background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 180ms ease;
+        }
+
+        .public-nav-link:hover::after,
+        .public-nav-link.active::after {
+          transform: scaleX(1);
+        }
+
+        .public-nav-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-shrink: 0;
+        }
+
+        .public-nav-btn {
+          min-height: 39px;
+          padding: 0 19px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          border-radius: 10px;
+          text-decoration: none;
+          font-family: inherit;
+          font-size: 12.5px;
+          font-weight: 600;
+          cursor: pointer;
+          transition:
+            transform 180ms ease,
+            background 180ms ease,
+            border-color 180ms ease,
+            box-shadow 180ms ease;
+        }
+
+        .public-nav-btn:hover {
+          transform: translateY(-2px);
+        }
+
+        .public-nav-btn.secondary {
+          color: #ded7ef;
+          background: rgba(255, 255, 255, 0.035);
+          border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .public-nav-btn.secondary:hover {
+          color: #fff;
+          background: rgba(139, 92, 246, 0.12);
+          border-color: rgba(167, 139, 250, 0.5);
+        }
+
+        .public-nav-btn.primary {
+          color: #fff;
+          border: 1px solid rgba(196, 181, 253, 0.25);
+          background: linear-gradient(135deg, #9468f5, #7042df);
+          box-shadow: 0 5px 20px rgba(139, 92, 246, 0.25);
+        }
+
+        .public-nav-btn.primary:hover {
+          box-shadow: 0 8px 28px rgba(139, 92, 246, 0.4);
+        }
+
+        @media (max-width: 760px) {
+          .public-nav {
+            padding: 15px 5%;
+            flex-wrap: wrap;
+            gap: 15px;
+          }
+
+          .public-nav-links {
+            order: 3;
+            width: 100%;
+            justify-content: center;
+            gap: clamp(18px, 5vw, 32px);
+            border-top: 1px solid rgba(167, 139, 250, 0.1);
+            padding-top: 12px;
+          }
+
+          .public-nav-actions {
+            margin-left: auto;
+          }
+        }
+
+        @media (max-width: 420px) {
+          .public-brand-name {
+            font-size: 16px;
+          }
+
+          .public-brand-icon {
+            width: 34px;
+            height: 34px;
+          }
+
+          .public-nav-actions {
+            gap: 7px;
+          }
+
+          .public-nav-btn {
+            min-height: 35px;
+            padding: 0 11px;
+            font-size: 11px;
+          }
+
+          .public-nav-links {
+            gap: 17px;
+          }
+
+          .public-nav-link {
+            font-size: 11px;
+          }
+        }
+      `}</style>
+
+      <nav className="public-nav">
+        <Link to="/" className="public-brand">
+          <div className="public-brand-icon">
+            <ShieldIcon />
+          </div>
+
+          <span className="public-brand-name">
+            Cloud<span>Shield</span>
+          </span>
+        </Link>
+
+        <div className="public-nav-links">
+          <NavLink
+            to="/platform"
+            className={({ isActive }) =>
+              `public-nav-link${isActive ? " active" : ""}`
+            }
+          >
+            Platform
+          </NavLink>
+
+          <NavLink
+            to="/security"
+            className={({ isActive }) =>
+              `public-nav-link${isActive ? " active" : ""}`
+            }
+          >
+            Security
+          </NavLink>
+
+          <NavLink
+            to="/docs"
+            className={({ isActive }) =>
+              `public-nav-link${isActive ? " active" : ""}`
+            }
+          >
+            Documentation
+          </NavLink>
         </div>
 
-        <div className="pn-r">
+        <div className="public-nav-actions">
           {isLoggedIn ? (
             <>
               <button
                 type="button"
+                className="public-nav-btn secondary"
                 onClick={signOut}
-                className="pn-btn outline"
               >
                 Sign out
               </button>
-              <Link to="/dashboard" className="pn-btn primary">
+
+              <Link to="/dashboard" className="public-nav-btn primary">
                 Dashboard <ArrowIcon />
               </Link>
             </>
           ) : (
             <>
-              <Link to="/login" className="pn-btn outline">
+              <Link to="/login" className="public-nav-btn secondary">
                 Sign in
               </Link>
-              <Link to="/register" className="pn-btn primary">
+
+              <Link to="/register" className="public-nav-btn primary">
                 Get started <ArrowIcon />
               </Link>
             </>
           )}
         </div>
-      </div>
-    </header>
+      </nav>
+    </>
   );
 }
-
-const css = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-.pn{position:relative;z-index:5;height:71px;border-bottom:1px solid rgba(255,255,255,.06);
-  background:rgba(8,5,20,.55);backdrop-filter:blur(10px);color:#fff;
-  font-family:'Inter',system-ui,sans-serif}
-.pn *{box-sizing:border-box}
-.pn-in{max-width:1360px;margin:0 auto;height:100%;display:flex;align-items:center;
-  justify-content:space-between;padding:0 16px}
-.pn-l,.pn-r{display:flex;align-items:center}
-.pn-r{gap:14px}
-.pn-logo{display:flex;align-items:center;color:#fff;text-decoration:none}
-.pn-mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#8b5cf6,#6d3ff0);box-shadow:0 0 22px rgba(139,92,246,.55)}
-.pn-brand{margin-left:14px;font-size:21px;font-weight:600;letter-spacing:-.2px}
-.pn-links{display:flex;gap:48px;margin-left:82px}
-.pn-links a{font-size:15px;color:#e2dcf5;font-weight:500;text-decoration:none;
-  padding:6px 0;border-bottom:2px solid transparent}
-.pn-links a:hover{color:#fff}
-.pn-links a.active{color:#fff;border-bottom-color:#8b5cf6}
-.pn-btn{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 24px;
-  border-radius:14px;font-size:15px;font-weight:500;color:#fff;text-decoration:none;
-  font-family:inherit;cursor:pointer}
-.pn-btn.primary{background:linear-gradient(180deg,#8b5cf6,#6d45f2);
-  box-shadow:0 6px 24px rgba(124,77,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
-.pn-btn.outline{background:rgba(15,10,35,.35);border:1px solid rgba(255,255,255,.28)}
-@media (max-width:860px){
-  .pn{height:auto}
-  .pn-in{flex-wrap:wrap;padding:10px 16px;row-gap:8px}
-  .pn-links{order:3;width:100%;margin-left:0;gap:28px;justify-content:center}
-  .pn-btn{height:38px;padding:0 16px;font-size:14px}
-}
-`;

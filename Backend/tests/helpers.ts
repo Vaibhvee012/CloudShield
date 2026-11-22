@@ -14,7 +14,12 @@ export const uniqueEmail = (label: string) =>
 // Safe because setup.ts guarantees this is a local *_test database.
 export async function cleanupTestUsers() {
   const users = await prisma.user.findMany({
-    where: { email: { startsWith: "vitest-" } },
+    where: {
+      OR: [
+        { email: { startsWith: "vitest-" } },
+        { email: { startsWith: "e2e-" } },
+      ],
+    },
     select: { id: true },
   });
 

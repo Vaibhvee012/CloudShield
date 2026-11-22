@@ -58,10 +58,8 @@ const steps: Step[] = [
         <span className={code}>
           {CLOUDSHIELD_ACCOUNT_ID || "<CLOUDSHIELD_ACCOUNT_ID>"}
         </span>
-        . Tick <b className="text-white/85">Require external ID</b>, then copy
-        the External ID shown on the CloudShield connection form into the
-        External ID field. Leave <b className="text-white/85">Require MFA</b>{" "}
-        unticked. Click Next.
+        . Leave <b className="text-white/85">Require external ID</b> and{" "}
+        <b className="text-white/85">Require MFA</b> unticked. Click Next.
       </>
     ),
   },

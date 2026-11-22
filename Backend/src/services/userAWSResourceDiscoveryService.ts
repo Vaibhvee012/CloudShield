@@ -21,7 +21,6 @@ export const discoverUserAWSResources = async (
   const clients = await getAWSClientsFromConnection({
     roleArn: connection.roleArn,
     region: connection.region,
-    externalId: connection.externalId ?? undefined,
   });
 
   const resources = [];
