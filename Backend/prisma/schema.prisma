@@ -77,6 +77,15 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+    // Email notification preferences
+  notificationEmail          String?
+  emailNotificationsEnabled  Boolean @default(false)
+  criticalFindingAlerts      Boolean @default(true)
+  highFindingAlerts          Boolean @default(true)
+  scoreRiskAlerts            Boolean @default(true)
+  lastRiskCategory           String?
+
+  notifications NotificationLog[]
 }
 
 model AWSConnection {
@@ -122,4 +131,23 @@ model AuditLog {
 
   @@index([userId, createdAt])
   @@index([action])
+}
+
+model NotificationLog {
+  id             String   @id @default(cuid())
+  userId         String
+  eventKey       String   @unique
+  type           String
+  subject        String
+  message        String
+  recipientEmail String
+  status         String   @default("PENDING")
+  errorMessage   String?
+  sentAt         DateTime?
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status])
 }

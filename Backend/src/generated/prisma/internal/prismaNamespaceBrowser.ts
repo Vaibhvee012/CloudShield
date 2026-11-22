@@ -57,7 +57,8 @@ export const ModelName = {
   User: 'User',
   AWSConnection: 'AWSConnection',
   SyncStatus: 'SyncStatus',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  NotificationLog: 'NotificationLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -132,7 +133,13 @@ export const UserScalarFieldEnum = {
   password: 'password',
   role: 'role',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  notificationEmail: 'notificationEmail',
+  emailNotificationsEnabled: 'emailNotificationsEnabled',
+  criticalFindingAlerts: 'criticalFindingAlerts',
+  highFindingAlerts: 'highFindingAlerts',
+  scoreRiskAlerts: 'scoreRiskAlerts',
+  lastRiskCategory: 'lastRiskCategory'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -143,7 +150,6 @@ export const AWSConnectionScalarFieldEnum = {
   userId: 'userId',
   accountId: 'accountId',
   roleArn: 'roleArn',
-  externalId: 'externalId',
   region: 'region',
   status: 'status',
   lastSyncAt: 'lastSyncAt',
@@ -176,6 +182,23 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const NotificationLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  eventKey: 'eventKey',
+  type: 'type',
+  subject: 'subject',
+  message: 'message',
+  recipientEmail: 'recipientEmail',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationLogScalarFieldEnum = (typeof NotificationLogScalarFieldEnum)[keyof typeof NotificationLogScalarFieldEnum]
 
 
 export const SortOrder = {

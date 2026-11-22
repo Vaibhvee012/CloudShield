@@ -32,6 +32,12 @@ export type UserMinAggregateOutputType = {
   role: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  notificationEmail: string | null
+  emailNotificationsEnabled: boolean | null
+  criticalFindingAlerts: boolean | null
+  highFindingAlerts: boolean | null
+  scoreRiskAlerts: boolean | null
+  lastRiskCategory: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -42,6 +48,12 @@ export type UserMaxAggregateOutputType = {
   role: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  notificationEmail: string | null
+  emailNotificationsEnabled: boolean | null
+  criticalFindingAlerts: boolean | null
+  highFindingAlerts: boolean | null
+  scoreRiskAlerts: boolean | null
+  lastRiskCategory: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -52,6 +64,12 @@ export type UserCountAggregateOutputType = {
   role: number
   createdAt: number
   updatedAt: number
+  notificationEmail: number
+  emailNotificationsEnabled: number
+  criticalFindingAlerts: number
+  highFindingAlerts: number
+  scoreRiskAlerts: number
+  lastRiskCategory: number
   _all: number
 }
 
@@ -64,6 +82,12 @@ export type UserMinAggregateInputType = {
   role?: true
   createdAt?: true
   updatedAt?: true
+  notificationEmail?: true
+  emailNotificationsEnabled?: true
+  criticalFindingAlerts?: true
+  highFindingAlerts?: true
+  scoreRiskAlerts?: true
+  lastRiskCategory?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -74,6 +98,12 @@ export type UserMaxAggregateInputType = {
   role?: true
   createdAt?: true
   updatedAt?: true
+  notificationEmail?: true
+  emailNotificationsEnabled?: true
+  criticalFindingAlerts?: true
+  highFindingAlerts?: true
+  scoreRiskAlerts?: true
+  lastRiskCategory?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -84,6 +114,12 @@ export type UserCountAggregateInputType = {
   role?: true
   createdAt?: true
   updatedAt?: true
+  notificationEmail?: true
+  emailNotificationsEnabled?: true
+  criticalFindingAlerts?: true
+  highFindingAlerts?: true
+  scoreRiskAlerts?: true
+  lastRiskCategory?: true
   _all?: true
 }
 
@@ -167,6 +203,12 @@ export type UserGroupByOutputType = {
   role: string
   createdAt: Date
   updatedAt: Date
+  notificationEmail: string | null
+  emailNotificationsEnabled: boolean
+  criticalFindingAlerts: boolean
+  highFindingAlerts: boolean
+  scoreRiskAlerts: boolean
+  lastRiskCategory: string | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -198,8 +240,15 @@ export type UserWhereInput = {
   role?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  notificationEmail?: Prisma.StringNullableFilter<"User"> | string | null
+  emailNotificationsEnabled?: Prisma.BoolFilter<"User"> | boolean
+  criticalFindingAlerts?: Prisma.BoolFilter<"User"> | boolean
+  highFindingAlerts?: Prisma.BoolFilter<"User"> | boolean
+  scoreRiskAlerts?: Prisma.BoolFilter<"User"> | boolean
+  lastRiskCategory?: Prisma.StringNullableFilter<"User"> | string | null
   awsConnections?: Prisma.AWSConnectionListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  notifications?: Prisma.NotificationLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -210,8 +259,15 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  notificationEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailNotificationsEnabled?: Prisma.SortOrder
+  criticalFindingAlerts?: Prisma.SortOrder
+  highFindingAlerts?: Prisma.SortOrder
+  scoreRiskAlerts?: Prisma.SortOrder
+  lastRiskCategory?: Prisma.SortOrderInput | Prisma.SortOrder
   awsConnections?: Prisma.AWSConnectionOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -225,8 +281,15 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  notificationEmail?: Prisma.StringNullableFilter<"User"> | string | null
+  emailNotificationsEnabled?: Prisma.BoolFilter<"User"> | boolean
+  criticalFindingAlerts?: Prisma.BoolFilter<"User"> | boolean
+  highFindingAlerts?: Prisma.BoolFilter<"User"> | boolean
+  scoreRiskAlerts?: Prisma.BoolFilter<"User"> | boolean
+  lastRiskCategory?: Prisma.StringNullableFilter<"User"> | string | null
   awsConnections?: Prisma.AWSConnectionListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  notifications?: Prisma.NotificationLogListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -237,6 +300,12 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  notificationEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailNotificationsEnabled?: Prisma.SortOrder
+  criticalFindingAlerts?: Prisma.SortOrder
+  highFindingAlerts?: Prisma.SortOrder
+  scoreRiskAlerts?: Prisma.SortOrder
+  lastRiskCategory?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -253,6 +322,12 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  notificationEmail?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  emailNotificationsEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  criticalFindingAlerts?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  highFindingAlerts?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  scoreRiskAlerts?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  lastRiskCategory?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -263,8 +338,15 @@ export type UserCreateInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
   awsConnections?: Prisma.AWSConnectionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -275,8 +357,15 @@ export type UserUncheckedCreateInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
   awsConnections?: Prisma.AWSConnectionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -287,8 +376,15 @@ export type UserUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awsConnections?: Prisma.AWSConnectionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -299,8 +395,15 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awsConnections?: Prisma.AWSConnectionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -311,6 +414,12 @@ export type UserCreateManyInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -321,6 +430,12 @@ export type UserUpdateManyMutationInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -331,6 +446,12 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -341,6 +462,12 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  notificationEmail?: Prisma.SortOrder
+  emailNotificationsEnabled?: Prisma.SortOrder
+  criticalFindingAlerts?: Prisma.SortOrder
+  highFindingAlerts?: Prisma.SortOrder
+  scoreRiskAlerts?: Prisma.SortOrder
+  lastRiskCategory?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -351,6 +478,12 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  notificationEmail?: Prisma.SortOrder
+  emailNotificationsEnabled?: Prisma.SortOrder
+  criticalFindingAlerts?: Prisma.SortOrder
+  highFindingAlerts?: Prisma.SortOrder
+  scoreRiskAlerts?: Prisma.SortOrder
+  lastRiskCategory?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -361,6 +494,12 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  notificationEmail?: Prisma.SortOrder
+  emailNotificationsEnabled?: Prisma.SortOrder
+  criticalFindingAlerts?: Prisma.SortOrder
+  highFindingAlerts?: Prisma.SortOrder
+  scoreRiskAlerts?: Prisma.SortOrder
+  lastRiskCategory?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -371,6 +510,10 @@ export type UserScalarRelationFilter = {
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type UserCreateNestedOneWithoutAwsConnectionsInput = {
@@ -403,6 +546,20 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type UserCreateWithoutAwsConnectionsInput = {
   id?: string
   name: string
@@ -411,7 +568,14 @@ export type UserCreateWithoutAwsConnectionsInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAwsConnectionsInput = {
@@ -422,7 +586,14 @@ export type UserUncheckedCreateWithoutAwsConnectionsInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAwsConnectionsInput = {
@@ -449,7 +620,14 @@ export type UserUpdateWithoutAwsConnectionsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAwsConnectionsInput = {
@@ -460,7 +638,14 @@ export type UserUncheckedUpdateWithoutAwsConnectionsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -471,7 +656,14 @@ export type UserCreateWithoutAuditLogsInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
   awsConnections?: Prisma.AWSConnectionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -482,7 +674,14 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   role?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
   awsConnections?: Prisma.AWSConnectionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -509,7 +708,14 @@ export type UserUpdateWithoutAuditLogsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awsConnections?: Prisma.AWSConnectionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -520,7 +726,102 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   role?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awsConnections?: Prisma.AWSConnectionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  email: string
+  password: string
+  role?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
+  awsConnections?: Prisma.AWSConnectionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  email: string
+  password: string
+  role?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  notificationEmail?: string | null
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: string | null
+  awsConnections?: Prisma.AWSConnectionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  awsConnections?: Prisma.AWSConnectionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notificationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailNotificationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criticalFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  highFindingAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  scoreRiskAlerts?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastRiskCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  awsConnections?: Prisma.AWSConnectionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -531,11 +832,13 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
 export type UserCountOutputType = {
   awsConnections: number
   auditLogs: number
+  notifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   awsConnections?: boolean | UserCountOutputTypeCountAwsConnectionsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -562,6 +865,13 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -571,8 +881,15 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  notificationEmail?: boolean
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: boolean
   awsConnections?: boolean | Prisma.User$awsConnectionsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -584,6 +901,12 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  notificationEmail?: boolean
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -594,6 +917,12 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  notificationEmail?: boolean
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -604,12 +933,19 @@ export type UserSelectScalar = {
   role?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  notificationEmail?: boolean
+  emailNotificationsEnabled?: boolean
+  criticalFindingAlerts?: boolean
+  highFindingAlerts?: boolean
+  scoreRiskAlerts?: boolean
+  lastRiskCategory?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "createdAt" | "updatedAt" | "notificationEmail" | "emailNotificationsEnabled" | "criticalFindingAlerts" | "highFindingAlerts" | "scoreRiskAlerts" | "lastRiskCategory", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   awsConnections?: boolean | Prisma.User$awsConnectionsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -620,6 +956,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     awsConnections: Prisma.$AWSConnectionPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -629,6 +966,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     role: string
     createdAt: Date
     updatedAt: Date
+    notificationEmail: string | null
+    emailNotificationsEnabled: boolean
+    criticalFindingAlerts: boolean
+    highFindingAlerts: boolean
+    scoreRiskAlerts: boolean
+    lastRiskCategory: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1025,6 +1368,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   awsConnections<T extends Prisma.User$awsConnectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$awsConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AWSConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1061,6 +1405,12 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly notificationEmail: Prisma.FieldRef<"User", 'String'>
+  readonly emailNotificationsEnabled: Prisma.FieldRef<"User", 'Boolean'>
+  readonly criticalFindingAlerts: Prisma.FieldRef<"User", 'Boolean'>
+  readonly highFindingAlerts: Prisma.FieldRef<"User", 'Boolean'>
+  readonly scoreRiskAlerts: Prisma.FieldRef<"User", 'Boolean'>
+  readonly lastRiskCategory: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -1499,6 +1849,30 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NotificationLog
+   */
+  select?: Prisma.NotificationLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NotificationLog
+   */
+  omit?: Prisma.NotificationLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationLogInclude<ExtArgs> | null
+  where?: Prisma.NotificationLogWhereInput
+  orderBy?: Prisma.NotificationLogOrderByWithRelationInput | Prisma.NotificationLogOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationLogScalarFieldEnum | Prisma.NotificationLogScalarFieldEnum[]
 }
 
 /**

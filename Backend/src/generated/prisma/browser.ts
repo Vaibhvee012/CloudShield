@@ -52,3 +52,8 @@ export type SyncStatus = Prisma.SyncStatusModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model NotificationLog
+ * 
+ */
+export type NotificationLog = Prisma.NotificationLogModel
