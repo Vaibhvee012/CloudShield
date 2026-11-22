@@ -17,6 +17,7 @@ import authRoutes from "./routes/auth.routes";
 import awsRoutes from "./routes/aws.routes";
 import aiRoutes from "./routes/ai.routes";
 import auditLogRoutes from "./routes/auditLog.routes";
+import notificationRoutes from "./routes/notification.routes";
 
 import { validateEnvironment } from "./config/env";
 import { errorHandler } from "./middleware/errorHandler";
@@ -54,6 +55,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/aws", awsRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/audit-logs", auditLogRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 /* 404 handler */
 app.use(
