@@ -1,4 +1,3 @@
-
 import prisma from "../lib/prisma";
 import { sendEmail } from "./emailService";
 
@@ -77,19 +76,64 @@ export const sendFindingNotification = async ({
     const message =
       `${normalizedSeverity} security finding ${eventType.toLowerCase()}: ${title}`;
 
-    // Create history record using the supplied unique event key.
-    // A duplicate event key prevents another email from being sent.
-    const notification = await prisma.notificationLog.create({
-      data: {
-        userId,
-        eventKey,
-        type: `${normalizedSeverity}_FINDING`,
-        subject,
-        message,
-        recipientEmail,
-        status: "PENDING",
-      },
-    });
+    let notificationId: string;
+
+    try {
+      const notification = await prisma.notificationLog.create({
+        data: {
+          userId,
+          eventKey,
+          type: `${normalizedSeverity}_FINDING`,
+          subject,
+          message,
+          recipientEmail,
+          status: "PENDING",
+        },
+      });
+
+      notificationId = notification.id;
+    } catch (error) {
+      const isDuplicate =
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "P2002";
+
+      if (!isDuplicate) {
+        throw error;
+      }
+
+      const existingNotification =
+        await prisma.notificationLog.findUnique({
+          where: { eventKey },
+        });
+
+      if (
+        !existingNotification ||
+        existingNotification.status !== "FAILED"
+      ) {
+        return;
+      }
+
+      // Atomically claim the failed notification for retry.
+      const retryClaim = await prisma.notificationLog.updateMany({
+        where: {
+          id: existingNotification.id,
+          status: "FAILED",
+        },
+        data: {
+          status: "PENDING",
+          errorMessage: null,
+        },
+      });
+
+      // Another scan may already have claimed this retry.
+      if (retryClaim.count === 0) {
+        return;
+      }
+
+      notificationId = existingNotification.id;
+    }
 
     const sent = await sendEmail({
       to: recipientEmail,
@@ -118,7 +162,7 @@ export const sendFindingNotification = async ({
     });
 
     await prisma.notificationLog.update({
-      where: { id: notification.id },
+      where: { id: notificationId },
       data: sent
         ? {
             status: "SENT",
@@ -127,7 +171,8 @@ export const sendFindingNotification = async ({
           }
         : {
             status: "FAILED",
-            errorMessage: "Email delivery failed. Check Resend configuration.",
+            errorMessage:
+              "Email delivery failed. Check Resend configuration.",
           },
     });
   } catch (error) {
