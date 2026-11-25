@@ -6,6 +6,7 @@ import {
 } from "./securityScanner";
 import { getAWSClientsFromConnection } from "./awsConnectionService";
 import { syncUserAWSResources } from "./awsResourcePersistence";
+import { sendFindingNotification } from "./findingNotificationService";
 
 const getRemediationDetails = (finding: {
   id: string;
@@ -255,8 +256,16 @@ export const syncUserAWSSecurityFindings = async (
     region: connection.region,
   });
 
-  const findings = await scanUserAWSSecurity(clients);
-  const syncedFindings = [];
+ const findings = await scanUserAWSSecurity(clients);
+const syncedFindings = [];
+
+const notificationsToSend: Array<{
+  findingId: string;
+  title: string;
+  severity: string;
+  eventType: "NEW" | "REOPENED";
+  eventKey: string;
+}> = [];
 
   for (const finding of findings) {
     // S3 scanner IDs may use "s3-" before the bucket name,
@@ -314,6 +323,40 @@ export const syncUserAWSSecurityFindings = async (
     // separate AWS accounts or connections.
     const findingId = `${connectionId}:${finding.id}`;
 
+const existingFinding = await prisma.finding.findUnique({
+  where: {
+    id: findingId,
+  },
+  select: {
+    status: true,
+    updatedAt: true,
+  },
+});
+
+let eventType: "NEW" | "REOPENED" | null = null;
+
+if (!existingFinding) {
+  eventType = "NEW";
+} else if (existingFinding.status === "RESOLVED") {
+  eventType = "REOPENED";
+}
+if (
+  eventType &&
+  ["CRITICAL", "HIGH"].includes(finding.severity.toUpperCase())
+) {
+  const eventKey =
+    eventType === "NEW"
+      ? `finding:${findingId}:NEW`
+      : `finding:${findingId}:REOPENED:${existingFinding!.updatedAt.toISOString()}`;
+
+  notificationsToSend.push({
+    findingId,
+    title: finding.title,
+    severity: finding.severity,
+    eventType,
+    eventKey,
+  });
+}
     const syncedFinding = await prisma.finding.upsert({
       where: {
         id: findingId,
@@ -390,15 +433,23 @@ export const syncUserAWSSecurityFindings = async (
     },
   });
 
-  await prisma.aWSConnection.update({
-    where: {
-      id: connectionId,
-    },
-    data: {
-      lastSyncAt: new Date(),
-      status: "CONNECTED",
-    },
-  });
+await prisma.aWSConnection.update({
+  where: {
+    id: connectionId,
+  },
+  data: {
+    lastSyncAt: new Date(),
+    status: "CONNECTED",
+  },
+});
 
-  return syncedFindings;
+// Send notifications only after finding persistence succeeds.
+for (const notification of notificationsToSend) {
+  await sendFindingNotification({
+    userId: connection.userId,
+    ...notification,
+  });
+}
+
+return syncedFindings;
 };
