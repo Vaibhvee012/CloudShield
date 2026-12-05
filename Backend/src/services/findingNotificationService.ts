@@ -77,6 +77,9 @@ export const sendFindingNotification = async ({
       `${normalizedSeverity} security finding ${eventType.toLowerCase()}: ${title}`;
 
     let notificationId: string;
+    let deliveryRecipient = recipientEmail;
+    let deliverySubject = subject;
+    let deliveryMessage = message;
 
     try {
       const notification = await prisma.notificationLog.create({
@@ -115,7 +118,6 @@ export const sendFindingNotification = async ({
         return;
       }
 
-      // Atomically claim the failed notification for retry.
       const retryClaim = await prisma.notificationLog.updateMany({
         where: {
           id: existingNotification.id,
@@ -127,27 +129,24 @@ export const sendFindingNotification = async ({
         },
       });
 
-      // Another scan may already have claimed this retry.
       if (retryClaim.count === 0) {
         return;
       }
 
       notificationId = existingNotification.id;
+      deliveryRecipient = existingNotification.recipientEmail;
+      deliverySubject = existingNotification.subject;
+      deliveryMessage = existingNotification.message;
     }
 
     const sent = await sendEmail({
-      to: recipientEmail,
-      subject,
+      to: deliveryRecipient,
+      subject: deliverySubject,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px;">
           <h2>CloudShield Security Alert</h2>
 
-          <p>
-            A ${normalizedSeverity} security finding was
-            ${eventType === "NEW" ? "detected" : "reopened"}.
-          </p>
-
-          <h3>${escapeHtml(title)}</h3>
+          <p>${escapeHtml(deliveryMessage)}</p>
 
           <p>Finding ID: ${escapeHtml(findingId)}</p>
 

@@ -8,6 +8,7 @@ import {
 } from "../middleware/auth.middleware";
 import { syncUserAWSSecurityFindings } from "../services/awsFindingPersistence";
 import { audit, AuditAction } from "../lib/auditLog";
+import { checkScoreRiskNotification } from "../services/scoreRiskNotificationService";
 
 const router = Router();
 
@@ -275,6 +276,9 @@ router.post(
       const findings =
         await syncUserAWSSecurityFindings(connectionId);
 
+      // Check the user's security score after this connection finishes syncing.
+      await checkScoreRiskNotification(req.user.userId);
+
       const resources = await prisma.resource.findMany({
         where: {
           awsConnectionId: connectionId,
@@ -397,8 +401,6 @@ router.delete(
   }
 );
 
-
-
 // Get the latest sync time for the signed-in user's AWS connections.
 router.get("/sync-status", async (req: AuthRequest, res: Response) => {
   try {
@@ -476,6 +478,7 @@ router.post("/full-sync", async (req: AuthRequest, res: Response) => {
     // Sync sequentially to avoid unnecessary AWS API bursts.
     for (const connection of connections) {
       const findings = await syncUserAWSSecurityFindings(connection.id);
+
       const resources = await prisma.resource.count({
         where: {
           awsConnectionId: connection.id,
@@ -486,6 +489,9 @@ router.post("/full-sync", async (req: AuthRequest, res: Response) => {
       resourcesSynced += resources;
       findingsSynced += findings.length;
     }
+
+    // Check the overall security score only once after all connections finish.
+    await checkScoreRiskNotification(req.user.userId);
 
     const latestConnection = await prisma.aWSConnection.findFirst({
       where: {

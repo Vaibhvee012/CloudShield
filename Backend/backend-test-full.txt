@@ -1,0 +1,1996 @@
+
+> backend@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90mC:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend[39m
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mregistration[2m > [22m[2mcreates a viewer and never returns the password
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mregistration[2m > [22m[2mstores a bcrypt hash, not the password
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mregistration[2m > [22m[2mtrims and lowercases the email before saving it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mregistration[2m > [22m[2mrejects a duplicate email regardless of letter case
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mregistration[2m > [22m[2mrejects a duplicate email regardless of letter case
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mregistration[2m > [22m[2mwrites an audit entry
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mreturns a token and the user without the password
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mreturns a token and the user without the password
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2maccepts the email in a different letter case
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2maccepts the email in a different letter case
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mgives the same answer for a wrong password and an unknown email
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mgives the same answer for a wrong password and an unknown email
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mgives the same answer for a wrong password and an unknown email
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mlogs a failed login against the real account
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mlogs a failed login against the real account
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mlogin[2m > [22m[2mdoes not store an unknown email in the audit log
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mrejects a garbage token
+[22m[39mRejected token: JsonWebTokenError
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mrejects a token signed with the wrong secret
+[22m[39mRejected token: JsonWebTokenError
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mrejects an expired token
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mlets a signed-in user see their own (empty) data
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mlets a signed-in user see their own (empty) data
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mblocks a viewer from an admin-only route
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mblocks a viewer from an admin-only route
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mrejects a token whose user was deleted
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mprotected routes[2m > [22m[2mrejects a token whose user was deleted
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+ [31m❯[39m tests/auth.test.ts [2m([22m[2m25 tests[22m[2m | [22m[31m13 failed[39m[2m)[22m[33m 3323[2mms[22m[39m
+   [31m❯[39m registration [2m(5)[22m
+[31m     [31m×[31m creates a viewer and never returns the password[39m[32m 245[2mms[22m[39m
+[31m     [31m×[31m stores a bcrypt hash, not the password[39m[32m 93[2mms[22m[39m
+[31m     [31m×[31m trims and lowercases the email before saving it[39m[32m 187[2mms[22m[39m
+[31m     [31m×[31m rejects a duplicate email regardless of letter case[39m[32m 178[2mms[22m[39m
+[31m     [31m×[31m writes an audit entry[39m[32m 96[2mms[22m[39m
+   [32m✓[39m registration validation [2m(6)[22m
+     [32m✓[39m rejects a password shorter than 8 characters[32m 5[2mms[22m[39m
+     [32m✓[39m rejects a password longer than 72 bytes[32m 5[2mms[22m[39m
+     [32m✓[39m rejects an invalid email address[32m 5[2mms[22m[39m
+     [32m✓[39m rejects a name that is too long[32m 5[2mms[22m[39m
+     [32m✓[39m rejects missing fields[32m 5[2mms[22m[39m
+     [32m✓[39m rejects values that are not strings[32m 4[2mms[22m[39m
+   [31m❯[39m login [2m(7)[22m
+[31m     [31m×[31m returns a token and the user without the password[39m[33m 408[2mms[22m[39m
+[31m     [31m×[31m accepts the email in a different letter case[39m[32m 196[2mms[22m[39m
+     [32m✓[39m rejects a request with no password[32m 5[2mms[22m[39m
+     [32m✓[39m rejects an object where the password should be[32m 4[2mms[22m[39m
+[31m     [31m×[31m gives the same answer for a wrong password and an unknown email[39m[32m 289[2mms[22m[39m
+[31m     [31m×[31m logs a failed login against the real account[39m[32m 228[2mms[22m[39m
+     [32m✓[39m does not store an unknown email in the audit log[32m 154[2mms[22m[39m
+   [31m❯[39m protected routes [2m(7)[22m
+     [32m✓[39m rejects a request without a token[32m 5[2mms[22m[39m
+     [32m✓[39m rejects a garbage token[32m 7[2mms[22m[39m
+     [32m✓[39m rejects a token signed with the wrong secret[32m 8[2mms[22m[39m
+[31m     [31m×[31m rejects an expired token[39m[32m 106[2mms[22m[39m
+[31m     [31m×[31m lets a signed-in user see their own (empty) data[39m[33m 383[2mms[22m[39m
+[31m     [31m×[31m blocks a viewer from an admin-only route[39m[32m 141[2mms[22m[39m
+[31m     [31m×[31m rejects a token whose user was deleted[39m[32m 185[2mms[22m[39m
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mauthentication reads the database on every request[2m > [22m[2mapplies a role change without waiting for the token to expire
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mauthentication reads the database on every request[2m > [22m[2mapplies a role change without waiting for the token to expire
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mauthentication reads the database on every request[2m > [22m[2mignores the role written inside the token
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mauthentication reads the database on every request[2m > [22m[2mrejects a signed token with a malformed payload
+[22m[39mRejected token: Error
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mno leftover test endpoints[2m > [22m[2mdoes not ship an admin test route in the real API
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mno leftover test endpoints[2m > [22m[2mdoes not ship an admin test route in the real API
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mlogin rate limit[2m > [22m[2mblocks sign-in after 10 failed attempts and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mlogin rate limit[2m > [22m[2mblocks sign-in after 10 failed attempts and logs it
+[22m[39mLogin failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:36
+
+  167   });
+  168 }
+  169 
+→ 170 const user = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at login (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:170:18) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+[90mstderr[2m | tests/hardening.test.ts[2m > [22m[2mregister rate limit[2m > [22m[2mlimits repeated sign-ups from one address and logs it
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+ [31m❯[39m tests/hardening.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 1946[2mms[22m[39m
+   [31m❯[39m authentication reads the database on every request [2m(3)[22m
+[31m     [31m×[31m applies a role change without waiting for the token to expire[39m[32m 215[2mms[22m[39m
+[31m     [31m×[31m ignores the role written inside the token[39m[32m 91[2mms[22m[39m
+     [32m✓[39m rejects a signed token with a malformed payload[32m 6[2mms[22m[39m
+   [31m❯[39m no leftover test endpoints [2m(1)[22m
+[31m     [31m×[31m does not ship an admin test route in the real API[39m[32m 284[2mms[22m[39m
+   [31m❯[39m login rate limit [2m(1)[22m
+[31m     [31m×[31m blocks sign-in after 10 failed attempts and logs it[39m[32m 163[2mms[22m[39m
+   [32m✓[39m register rate limit [2m(1)[22m
+     [33m[2m✓[22m[39m limits repeated sign-ups from one address and logs it[33m 1001[2mms[22m[39m
+[90mstderr[2m | tests/failures.test.ts
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+ [31m❯[39m tests/failures.test.ts [2m([22m[2m25 tests[22m[2m | [22m[33m25 skipped[39m[2m)[22m[33m 407[2mms[22m[39m
+   [2m[90m↓[39m[22m when Gemini fails [2m(9)[22m
+     [2m[90m↓[39m[22m chat passes a 429 through with a friendly message and audits it
+     [2m[90m↓[39m[22m chat passes a 503 through with a friendly message and audits it
+     [2m[90m↓[39m[22m chat passes a 504 through with a friendly message and audits it
+     [2m[90m↓[39m[22m chat passes a 502 through with a friendly message and audits it
+     [2m[90m↓[39m[22m an unexpected error becomes a plain 500 with nothing leaked
+     [2m[90m↓[39m[22m explain fails cleanly and is audited against the finding
+     [2m[90m↓[39m[22m remediation advice fails cleanly and is audited
+     [2m[90m↓[39m[22m prioritize fails cleanly and is audited
+     [2m[90m↓[39m[22m a failed dashboard insight is not cached, so the next call tries again
+   [2m[90m↓[39m[22m connecting an AWS account [2m(9)[22m
+     [2m[90m↓[39m[22m requires a token
+     [2m[90m↓[39m[22m rejects an account ID with 11 digits and does not call AWS
+     [2m[90m↓[39m[22m rejects an account ID with letters and does not call AWS
+     [2m[90m↓[39m[22m rejects a role ARN that is not a role and does not call AWS
+     [2m[90m↓[39m[22m rejects a missing region and does not call AWS
+     [2m[90m↓[39m[22m returns a generic error when AWS refuses the role, and saves nothing
+     [2m[90m↓[39m[22m refuses a role that belongs to a different account, and saves nothing
+     [2m[90m↓[39m[22m returns a 502 when AWS does not say which account it is
+     [2m[90m↓[39m[22m connects, hides the role ARN everywhere, and does not duplicate on retry
+   [2m[90m↓[39m[22m syncing an AWS account [2m(5)[22m
+     [2m[90m↓[39m[22m returns the counts and audits a successful sync
+     [2m[90m↓[39m[22m returns a generic error when the sync fails, and audits it
+     [2m[90m↓[39m[22m a user with no connections can run a full sync and nothing is scanned
+     [2m[90m↓[39m[22m a full sync reports totals across the user's connections
+     [2m[90m↓[39m[22m a failing full sync returns a generic error and is audited
+   [2m[90m↓[39m[22m malformed and oversized requests [2m(2)[22m
+     [2m[90m↓[39m[22m answers broken JSON with a 400 and no internals
+     [2m[90m↓[39m[22m rejects a body over the size limit with a 413
+[90mstderr[2m | tests/isolation.test.ts
+[22m[39mRegistration failed: PrismaClientKnownRequestError: 
+Invalid `prisma.user.findFirst()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:44
+
+  72   });
+  73 }
+  74 
+→ 75 const existingUser = await prisma.user.findFirst(
+The column `User.notificationEmail` does not exist in the current database.
+    at vn.handleRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:8643[90m)[39m
+    at vn.handleAndLogRequestError [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7932[90m)[39m
+    at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7639[90m)[39m
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at a [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:99:6935[90m)[39m
+    at register (C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/src/controllers/auth.controller.ts:75:26) {
+  code: [32m'P2022'[39m,
+  meta: {
+    modelName: [32m'User'[39m,
+    driverAdapterError: DriverAdapterError: ColumnNotFound
+        at PrismaPgAdapter.onError [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:666:11[90m)[39m
+        at PrismaPgAdapter.performIO [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:661:12[90m)[39m
+    [90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+        at PrismaPgAdapter.queryRaw [90m(file:///C:/Users/vaibh/OneDrive/Documents/PROJECT%20CloudShield/Backend/[39mnode_modules/[4m@prisma/adapter-pg[24m/dist/index.mjs:595:30[90m)[39m
+        at [90mC:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:70479
+        at e.run [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:11:69220[90m)[39m
+        at execute [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:57:815[90m)[39m
+        at yr.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:58:2425[90m)[39m
+        at Object.singleLoader [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:6920[90m)[39m
+        at vn.request [90m(C:\Users\vaibh\OneDrive\Documents\PROJECT CloudShield\Backend\[39mnode_modules\[4m@prisma\client[24m\runtime\client.js:65:7526[90m)[39m {
+      cause: [36m[Object][39m
+    }
+  },
+  clientVersion: [32m'7.10.1'[39m
+}
+
+ [31m❯[39m tests/isolation.test.ts [2m([22m[2m52 tests[22m[2m | [22m[33m52 skipped[39m[2m)[22m[33m 338[2mms[22m[39m
+   [2m[90m↓[39m[22m a user with no AWS connection [2m(6)[22m
+     [2m[90m↓[39m[22m sees an empty list from /findings
+     [2m[90m↓[39m[22m sees an empty list from /resources
+     [2m[90m↓[39m[22m sees an empty list from /remediation
+     [2m[90m↓[39m[22m is told there is nothing to score
+     [2m[90m↓[39m[22m gets a connect message without calling Gemini
+     [2m[90m↓[39m[22m gets 'nothing to prioritize' without calling Gemini
+   [2m[90m↓[39m[22m requests without a token [2m(11)[22m
+     [2m[90m↓[39m[22m get /findings returns 401
+     [2m[90m↓[39m[22m get /resources returns 401
+     [2m[90m↓[39m[22m get /remediation returns 401
+     [2m[90m↓[39m[22m get /security returns 401
+     [2m[90m↓[39m[22m get /aws/connections returns 401
+     [2m[90m↓[39m[22m get /aws/resources returns 401
+     [2m[90m↓[39m[22m get /aws/findings returns 401
+     [2m[90m↓[39m[22m get /audit-logs returns 401
+     [2m[90m↓[39m[22m post /ai/chat returns 401
+     [2m[90m↓[39m[22m post /ai/risks/prioritize returns 401
+     [2m[90m↓[39m[22m get /ai/dashboard/insight returns 401
+   [2m[90m↓[39m[22m two users who both have data [2m(2)[22m
+     [2m[90m↓[39m[22m user A sees only A's rows and A's own score
+     [2m[90m↓[39m[22m user B sees only B's rows and B's own score
+   [2m[90m↓[39m[22m one user cannot reach another user's things [2m(5)[22m
+     [2m[90m↓[39m[22m A cannot explain or get remediation for B's finding, and Gemini is never called
+     [2m[90m↓[39m[22m B cannot explain or get remediation for A's finding, and Gemini is never called
+     [2m[90m↓[39m[22m an unknown finding looks exactly like someone else's finding
+     [2m[90m↓[39m[22m B cannot sync or disconnect A's AWS connection
+     [2m[90m↓[39m[22m A cannot sync B's AWS connection
+   [2m[90m↓[39m[22m AI prompts only contain the caller's own data [2m(6)[22m
+     [2m[90m↓[39m[22m chat for A mentions A and never B
+     [2m[90m↓[39m[22m chat for B mentions B and never A
+     [2m[90m↓[39m[22m prioritize for A mentions A and never B
+     [2m[90m↓[39m[22m the dashboard insight for B mentions B and never A
+     [2m[90m↓[39m[22m explaining their own finding works and is labelled advisory
+     [2m[90m↓[39m[22m remediation advice for their own finding works and is labelled advisory
+   [2m[90m↓[39m[22m untrusted text cannot break out of a prompt [2m(2)[22m
+     [2m[90m↓[39m[22m a hostile resource name cannot add or close data blocks in an explanation prompt
+     [2m[90m↓[39m[22m applies the same protection to chat context
+   [2m[90m↓[39m[22m dashboard insight caching [2m(1)[22m
+     [2m[90m↓[39m[22m reuses a recent insight and only calls Gemini again when forced
+   [2m[90m↓[39m[22m advisory only: nothing can be changed through the API [2m(12)[22m
+     [2m[90m↓[39m[22m post /remediation does not exist
+     [2m[90m↓[39m[22m put /remediation/anything does not exist
+     [2m[90m↓[39m[22m patch /remediation/anything does not exist
+     [2m[90m↓[39m[22m delete /remediation/anything does not exist
+     [2m[90m↓[39m[22m post /remediation/anything/execute does not exist
+     [2m[90m↓[39m[22m post /remediation/anything/apply does not exist
+     [2m[90m↓[39m[22m post /findings does not exist
+     [2m[90m↓[39m[22m patch /findings/anything does not exist
+     [2m[90m↓[39m[22m delete /findings/anything does not exist
+     [2m[90m↓[39m[22m post /resources does not exist
+     [2m[90m↓[39m[22m delete /resources/anything does not exist
+     [2m[90m↓[39m[22m post /security does not exist
+   [2m[90m↓[39m[22m the audit trail [2m(6)[22m
+     [2m[90m↓[39m[22m each user's audit API returns exactly their own rows
+     [2m[90m↓[39m[22m A does not see B's blocked attempts on A's finding
+     [2m[90m↓[39m[22m blocked attempts are recorded against the person who tried
+     [2m[90m↓[39m[22m never stores the question text, only its length
+     [2m[90m↓[39m[22m paginates with a cursor
+     [2m[90m↓[39m[22m rejects an invalid filter
+   [2m[90m↓[39m[22m AI rate limit [2m(1)[22m
+     [2m[90m↓[39m[22m lets exactly 10 requests through per minute and blocks the rest
+ [32m✓[39m tests/gemini.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m tests/env.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/failures.test.ts[2m [ tests/failures.test.ts ][22m
+[31m[1mError[22m: Register failed for owner: 500[39m
+[36m [2m❯[22m Module.createTestUser tests/helpers.ts:[2m86:11[22m[39m
+    [90m 84|[39m
+    [90m 85|[39m   if (registered.status !== 201) {
+    [90m 86|[39m     throw new Error(`Register failed for ${label}: ${registered.status…
+    [90m   |[39m           [31m^[39m
+    [90m 87|[39m   }
+    [90m 88|[39m
+[90m [2m❯[22m tests/failures.test.ts:[2m70:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/isolation.test.ts[2m [ tests/isolation.test.ts ][22m
+[31m[1mError[22m: Register failed for fresh: 500[39m
+[36m [2m❯[22m Module.createTestUser tests/helpers.ts:[2m86:11[22m[39m
+    [90m 84|[39m
+    [90m 85|[39m   if (registered.status !== 201) {
+    [90m 86|[39m     throw new Error(`Register failed for ${label}: ${registered.status…
+    [90m   |[39m           [31m^[39m
+    [90m 87|[39m   }
+    [90m 88|[39m
+[90m [2m❯[22m tests/isolation.test.ts:[2m55:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 17 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mregistration[2m > [22mcreates a viewer and never returns the password
+[31m[1mAssertionError[22m: expected 500 to be 201 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 201[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/auth.test.ts:[2m33:24[22m[39m
+    [90m 31|[39m     const res = await register(uniqueEmail("reg"));
+    [90m 32|[39m
+    [90m 33|[39m     expect(res.status).toBe(201);
+    [90m   |[39m                        [31m^[39m
+    [90m 34|[39m     expect(res.body.data.role).toBe("VIEWER");
+    [90m 35|[39m     expect(res.body.data).not.toHaveProperty("password");
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mregistration[2m > [22mstores a bcrypt hash, not the password
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.user.findUnique()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/tests/auth.test.ts:43:36
+
+  40 const email = uniqueEmail("hash");
+  41 await register(email);
+  42 
+→ 43 const user = await prisma.user.findUnique(
+The column `User.notificationEmail` does not exist in the current database.[39m
+[90m [2m❯[22m vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m238:13[22m[39m
+[90m [2m❯[22m vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m184:12[22m[39m
+[90m [2m❯[22m vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m153:12[22m[39m
+[90m [2m❯[22m a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:[2m1014:24[22m[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m43:18[22m[39m
+    [90m 41|[39m     await register(email);
+    [90m 42|[39m
+    [90m 43|[39m     const user = await prisma.user.findUnique({ where: { email } });
+    [90m   |[39m                  [31m^[39m
+    [90m 44|[39m
+    [90m 45|[39m     expect(user).not.toBeNull();
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mregistration[2m > [22mtrims and lowercases the email before saving it
+[31m[1mAssertionError[22m: expected 500 to be 201 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 201[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/auth.test.ts:[2m54:24[22m[39m
+    [90m 52|[39m     const res = await register(`  ${email.toUpperCase()}  `);
+    [90m 53|[39m
+    [90m 54|[39m     expect(res.status).toBe(201);
+    [90m   |[39m                        [31m^[39m
+    [90m 55|[39m     expect(res.body.data.email).toBe(email);
+    [90m 56|[39m   });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mregistration[2m > [22mrejects a duplicate email regardless of letter case
+[31m[1mAssertionError[22m: expected 500 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/auth.test.ts:[2m64:24[22m[39m
+    [90m 62|[39m     const res = await register(email.toUpperCase());
+    [90m 63|[39m
+    [90m 64|[39m     expect(res.status).toBe(409);
+    [90m   |[39m                        [31m^[39m
+    [90m 65|[39m   });
+    [90m 66|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mregistration[2m > [22mwrites an audit entry
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.user.findUnique()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/tests/auth.test.ts:71:36
+
+  68 const email = uniqueEmail("audit");
+  69 await register(email);
+  70 
+→ 71 const user = await prisma.user.findUnique(
+The column `User.notificationEmail` does not exist in the current database.[39m
+[90m [2m❯[22m vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m238:13[22m[39m
+[90m [2m❯[22m vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m184:12[22m[39m
+[90m [2m❯[22m vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m153:12[22m[39m
+[90m [2m❯[22m a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:[2m1014:24[22m[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m71:18[22m[39m
+    [90m 69|[39m     await register(email);
+    [90m 70|[39m
+    [90m 71|[39m     const user = await prisma.user.findUnique({ where: { email } });
+    [90m   |[39m                  [31m^[39m
+    [90m 72|[39m     const count = await prisma.auditLog.count({
+    [90m 73|[39m       where: {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mlogin[2m > [22mreturns a token and the user without the password
+[31m[1mAssertionError[22m: expected 500 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/auth.test.ts:[2m137:24[22m[39m
+    [90m135|[39m     const res = await login(email);
+    [90m136|[39m
+    [90m137|[39m     expect(res.status).toBe(200);
+    [90m   |[39m                        [31m^[39m
+    [90m138|[39m     expect(typeof res.body.data.token).toBe("string");
+    [90m139|[39m     expect(res.body.data.user.email).toBe(email);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mlogin[2m > [22maccepts the email in a different letter case
+[31m[1mAssertionError[22m: expected 500 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/auth.test.ts:[2m149:24[22m[39m
+    [90m147|[39m     const res = await login(email.toUpperCase());
+    [90m148|[39m
+    [90m149|[39m     expect(res.status).toBe(200);
+    [90m   |[39m                        [31m^[39m
+    [90m150|[39m   });
+    [90m151|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mlogin[2m > [22mgives the same answer for a wrong password and an unknown email
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/auth.test.ts:[2m175:34[22m[39m
+    [90m173|[39m     const unknownEmail = await login(uniqueEmail("nobody"));
+    [90m174|[39m
+    [90m175|[39m     expect(wrongPassword.status).toBe(401);
+    [90m   |[39m                                  [31m^[39m
+    [90m176|[39m     expect(unknownEmail.status).toBe(401);
+    [90m177|[39m     expect(wrongPassword.body.message).toBe(unknownEmail.body.message);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mlogin[2m > [22mlogs a failed login against the real account
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.user.findUnique()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/tests/auth.test.ts:185:36
+
+  182 await register(email);
+  183 await login(email, "definitely-wrong-password");
+  184 
+→ 185 const user = await prisma.user.findUnique(
+The column `User.notificationEmail` does not exist in the current database.[39m
+[90m [2m❯[22m vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m238:13[22m[39m
+[90m [2m❯[22m vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m184:12[22m[39m
+[90m [2m❯[22m vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m153:12[22m[39m
+[90m [2m❯[22m a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:[2m1014:24[22m[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m185:18[22m[39m
+    [90m183|[39m     await login(email, "definitely-wrong-password");
+    [90m184|[39m
+    [90m185|[39m     const user = await prisma.user.findUnique({ where: { email } });
+    [90m   |[39m                  [31m^[39m
+    [90m186|[39m     const count = await prisma.auditLog.count({
+    [90m187|[39m       where: {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mprotected routes[2m > [22mrejects an expired token
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.user.findUnique()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/tests/auth.test.ts:238:36
+
+  235 it("rejects an expired token", async () => {
+  236   const email = uniqueEmail("expired");
+  237   await register(email);
+→ 238   const user = await prisma.user.findUnique(
+The column `User.notificationEmail` does not exist in the current database.[39m
+[90m [2m❯[22m vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m238:13[22m[39m
+[90m [2m❯[22m vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m184:12[22m[39m
+[90m [2m❯[22m vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m153:12[22m[39m
+[90m [2m❯[22m a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:[2m1014:24[22m[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m238:18[22m[39m
+    [90m236|[39m     const email = uniqueEmail("expired");
+    [90m237|[39m     await register(email);
+    [90m238|[39m     const user = await prisma.user.findUnique({ where: { email } });
+    [90m   |[39m                  [31m^[39m
+    [90m239|[39m
+    [90m240|[39m     const expired = jwt.sign(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mprotected routes[2m > [22mlets a signed-in user see their own (empty) data
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'token')[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m260:49[22m[39m
+    [90m258|[39m     const res = await request(app)
+    [90m259|[39m       .get("/api/findings")
+    [90m260|[39m       .set("Authorization", `Bearer ${body.data.token}`);
+    [90m   |[39m                                                 [31m^[39m
+    [90m261|[39m
+    [90m262|[39m     expect(res.status).toBe(200);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mprotected routes[2m > [22mblocks a viewer from an admin-only route
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'token')[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m273:49[22m[39m
+    [90m271|[39m     const res = await request(roleTestApp)
+    [90m272|[39m       .get("/admin-only")
+    [90m273|[39m       .set("Authorization", `Bearer ${body.data.token}`);
+    [90m   |[39m                                                 [31m^[39m
+    [90m274|[39m
+    [90m275|[39m     expect(res.status).toBe(403);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/auth.test.ts[2m > [22mprotected routes[2m > [22mrejects a token whose user was deleted
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.user.delete()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/tests/auth.test.ts:286:23
+
+  283 await prisma.auditLog.deleteMany({
+  284   where: { user: { email } },
+  285 });
+→ 286 await prisma.user.delete(
+The column `User.notificationEmail` does not exist in the current database.[39m
+[90m [2m❯[22m vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m238:13[22m[39m
+[90m [2m❯[22m vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m184:12[22m[39m
+[90m [2m❯[22m vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m153:12[22m[39m
+[90m [2m❯[22m a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:[2m1014:24[22m[39m
+[36m [2m❯[22m tests/auth.test.ts:[2m286:5[22m[39m
+    [90m284|[39m       where: { user: { email } },
+    [90m285|[39m     });
+    [90m286|[39m     await prisma.user.delete({ where: { email } });
+    [90m   |[39m     [31m^[39m
+    [90m287|[39m
+    [90m288|[39m     const res = await request(app)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/hardening.test.ts[2m > [22mauthentication reads the database on every request[2m > [22mapplies a role change without waiting for the token to expire
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'token')[39m
+[36m [2m❯[22m tests/hardening.test.ts:[2m34:29[22m[39m
+    [90m 32|[39m     await register(email);
+    [90m 33|[39m     const { body } = await login(email);
+    [90m 34|[39m     const token = body.data.token;
+    [90m   |[39m                             [31m^[39m
+    [90m 35|[39m
+    [90m 36|[39m     const before = await request(roleTestApp)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/hardening.test.ts[2m > [22mauthentication reads the database on every request[2m > [22mignores the role written inside the token
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.user.findUnique()` invocation in
+C:/Users/vaibh/OneDrive/Documents/PROJECT CloudShield/Backend/tests/hardening.test.ts:62:36
+
+  59 it("ignores the role written inside the token", async () => {
+  60   const email = uniqueEmail("claim");
+  61   await register(email);
+→ 62   const user = await prisma.user.findUnique(
+The column `User.notificationEmail` does not exist in the current database.[39m
+[90m [2m❯[22m vn.handleRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m238:13[22m[39m
+[90m [2m❯[22m vn.handleAndLogRequestError node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m184:12[22m[39m
+[90m [2m❯[22m vn.request node_modules/@prisma/client/src/runtime/RequestHandler.ts:[2m153:12[22m[39m
+[90m [2m❯[22m a node_modules/@prisma/client/src/runtime/getPrismaClient.ts:[2m1014:24[22m[39m
+[36m [2m❯[22m tests/hardening.test.ts:[2m62:18[22m[39m
+    [90m 60|[39m     const email = uniqueEmail("claim");
+    [90m 61|[39m     await register(email);
+    [90m 62|[39m     const user = await prisma.user.findUnique({ where: { email } });
+    [90m   |[39m                  [31m^[39m
+    [90m 63|[39m
+    [90m 64|[39m     // A validly signed token that claims ADMIN for a VIEWER account.
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/hardening.test.ts[2m > [22mno leftover test endpoints[2m > [22mdoes not ship an admin test route in the real API
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'token')[39m
+[36m [2m❯[22m tests/hardening.test.ts:[2m99:49[22m[39m
+    [90m 97|[39m     const signedIn = await request(app)
+    [90m 98|[39m       .get("/api/auth/admin-test")
+    [90m 99|[39m       .set("Authorization", `Bearer ${body.data.token}`);
+    [90m   |[39m                                                 [31m^[39m
+    [90m100|[39m     const signedOut = await request(app).get("/api/auth/admin-test");
+    [90m101|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/hardening.test.ts[2m > [22mlogin rate limit[2m > [22mblocks sign-in after 10 failed attempts and logs it
+[31m[1mAssertionError[22m: expected 500 to be 401 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 401[39m
+[31m+ 500[39m
+
+[36m [2m❯[22m tests/hardening.test.ts:[2m122:26[22m[39m
+    [90m120|[39m     for (let attempt = 0; attempt < 10; attempt++) {
+    [90m121|[39m       const res = await login(email, "wrong-password-attempt");
+    [90m122|[39m       expect(res.status).toBe(401);
+    [90m   |[39m                          [31m^[39m
+    [90m123|[39m     }
+    [90m124|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[31m17 failed[39m[22m[2m | [22m[1m[32m34 passed[39m[22m[2m | [22m[33m77 skipped[39m[90m (128)[39m
+[2m   Start at [22m 15:20:30
+[2m   Duration [22m 10.41s[2m (tests 63%, import 32%, transform 3%, setup 1%)[22m
+
+[2m     Import [22m [33m83 modules were evaluated 305 times[39m[2m · 3.14s total, 32% of tracked time[22m
+[2m            [22m [2m~2.28s faster with [22m[33misolate: false[39m[2m — shared modules are evaluated once per worker instead of once per file[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-isolation[22m
+

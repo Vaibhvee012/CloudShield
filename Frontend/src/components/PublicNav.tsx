@@ -229,7 +229,7 @@ export default function PublicNav() {
         }
       `}</style>
 
-      <nav className="public-nav">
+      <nav className="public-nav" aria-label="Main">s
         <Link to="/" className="public-brand">
           <div className="public-brand-icon">
             <ShieldIcon />

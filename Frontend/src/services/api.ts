@@ -176,3 +176,62 @@ export const getAuditLogs = (
     "Failed to fetch audit logs"
   );
 };
+
+
+// ===============================
+// Notifications
+// ===============================
+
+export interface NotificationPreferences {
+  email: string;
+  notificationEmail: string;
+  emailNotificationsEnabled: boolean;
+  criticalFindingAlerts: boolean;
+  highFindingAlerts: boolean;
+  scoreRiskAlerts: boolean;
+}
+
+export interface NotificationHistoryItem {
+  id: string;
+  type: string;
+  subject: string;
+  message: string;
+  recipientEmail: string;
+  status: string;
+  errorMessage: string | null;
+  sentAt: string | null;
+  createdAt: string;
+}
+
+export const getNotificationPreferences = () =>
+  request(
+    "/notifications/preferences",
+    "Failed to fetch notification preferences"
+  );
+
+export const updateNotificationPreferences = (
+  preferences: Partial<NotificationPreferences>
+) =>
+  request(
+    "/notifications/preferences",
+    "Failed to update notification preferences",
+    {
+      method: "PUT",
+      body: preferences,
+    }
+  );
+
+export const getNotificationHistory = () =>
+  request(
+    "/notifications/history",
+    "Failed to fetch notification history"
+  );
+
+export const sendTestNotification = () =>
+  request(
+    "/notifications/test",
+    "Failed to send test notification",
+    {
+      method: "POST",
+    }
+  );
