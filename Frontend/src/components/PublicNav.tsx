@@ -1,302 +1,94 @@
 import { Link, NavLink } from "react-router-dom";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { signOut } from "../services/api";
 
-const ShieldIcon = ({ size = 22 }: { size?: number }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z" />
-    <path d="m9 12 2 2 4-4" />
-  </svg>
-);
-
-const ArrowIcon = () => (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
+const navLinks = [
+  { to: "/platform", label: "Platform" },
+  { to: "/security", label: "Security" },
+  { to: "/docs", label: "Documentation" },
+];
 
 export default function PublicNav() {
   const isLoggedIn = Boolean(localStorage.getItem("cloudshield_token"));
 
   return (
-    <>
-      <style>{`
-        .public-nav {
-          position: relative;
-          z-index: 20;
-          width: 100%;
-          padding: 18px 6%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 28px;
-          background: rgba(8, 7, 13, 0.55);
-          border-bottom: 1px solid rgba(167, 139, 250, 0.12);
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
-        }
-
-        .public-brand {
-          display: inline-flex;
-          align-items: center;
-          gap: 11px;
-          text-decoration: none;
-          color: #fff;
-          flex-shrink: 0;
-        }
-
-        .public-brand-icon {
-          width: 39px;
-          height: 39px;
-          display: grid;
-          place-items: center;
-          color: #fff;
-          border-radius: 12px;
-          background: linear-gradient(135deg, #9b72ff, #6d3fe8);
-          box-shadow: 0 4px 22px rgba(139, 92, 246, 0.35);
-        }
-
-        .public-brand-name {
-          font-size: 18px;
-          font-weight: 700;
-          letter-spacing: -0.6px;
-        }
-
-        .public-brand-name span {
-          color: #a78bfa;
-        }
-
-        .public-nav-links {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 34px;
-        }
-
-        .public-nav-link {
-          position: relative;
-          padding: 8px 0;
-          color: #a9a1bc;
-          text-decoration: none;
-          font-size: 13px;
-          font-weight: 500;
-          transition: color 180ms ease;
-        }
-
-        .public-nav-link:hover,
-        .public-nav-link.active {
-          color: #fff;
-        }
-
-        .public-nav-link::after {
-          content: "";
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 1px;
-          height: 2px;
-          border-radius: 4px;
-          background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
-          transform: scaleX(0);
-          transform-origin: left;
-          transition: transform 180ms ease;
-        }
-
-        .public-nav-link:hover::after,
-        .public-nav-link.active::after {
-          transform: scaleX(1);
-        }
-
-        .public-nav-actions {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          flex-shrink: 0;
-        }
-
-        .public-nav-btn {
-          min-height: 39px;
-          padding: 0 19px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 9px;
-          border-radius: 10px;
-          text-decoration: none;
-          font-family: inherit;
-          font-size: 12.5px;
-          font-weight: 600;
-          cursor: pointer;
-          transition:
-            transform 180ms ease,
-            background 180ms ease,
-            border-color 180ms ease,
-            box-shadow 180ms ease;
-        }
-
-        .public-nav-btn:hover {
-          transform: translateY(-2px);
-        }
-
-        .public-nav-btn.secondary {
-          color: #ded7ef;
-          background: rgba(255, 255, 255, 0.035);
-          border: 1px solid rgba(167, 139, 250, 0.2);
-        }
-
-        .public-nav-btn.secondary:hover {
-          color: #fff;
-          background: rgba(139, 92, 246, 0.12);
-          border-color: rgba(167, 139, 250, 0.5);
-        }
-
-        .public-nav-btn.primary {
-          color: #fff;
-          border: 1px solid rgba(196, 181, 253, 0.25);
-          background: linear-gradient(135deg, #9468f5, #7042df);
-          box-shadow: 0 5px 20px rgba(139, 92, 246, 0.25);
-        }
-
-        .public-nav-btn.primary:hover {
-          box-shadow: 0 8px 28px rgba(139, 92, 246, 0.4);
-        }
-
-        @media (max-width: 760px) {
-          .public-nav {
-            padding: 15px 5%;
-            flex-wrap: wrap;
-            gap: 15px;
-          }
-
-          .public-nav-links {
-            order: 3;
-            width: 100%;
-            justify-content: center;
-            gap: clamp(18px, 5vw, 32px);
-            border-top: 1px solid rgba(167, 139, 250, 0.1);
-            padding-top: 12px;
-          }
-
-          .public-nav-actions {
-            margin-left: auto;
-          }
-        }
-
-        @media (max-width: 420px) {
-          .public-brand-name {
-            font-size: 16px;
-          }
-
-          .public-brand-icon {
-            width: 34px;
-            height: 34px;
-          }
-
-          .public-nav-actions {
-            gap: 7px;
-          }
-
-          .public-nav-btn {
-            min-height: 35px;
-            padding: 0 11px;
-            font-size: 11px;
-          }
-
-          .public-nav-links {
-            gap: 17px;
-          }
-
-          .public-nav-link {
-            font-size: 11px;
-          }
-        }
-      `}</style>
-
-      <nav className="public-nav" aria-label="Main">s
-        <Link to="/" className="public-brand">
-          <div className="public-brand-icon">
-            <ShieldIcon />
-          </div>
-
-          <span className="public-brand-name">
-            Cloud<span>Shield</span>
+    <header className="sticky top-0 z-40 w-full border-b border-[#A78BFA]/15 bg-[#08070D]/75 backdrop-blur-xl">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-4 py-3 sm:px-6 lg:px-10"
+      >
+        {/* Brand */}
+        <Link
+          to="/"
+          className="group inline-flex shrink-0 items-center gap-2 text-white transition-opacity hover:opacity-95 sm:gap-2.5"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-white shadow-[0_0_22px_rgba(139,92,246,0.45)] ring-1 ring-white/15 transition-transform duration-200 group-hover:scale-105 sm:h-9 sm:w-9">
+            <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
+          </span>
+          <span className="text-[15px] font-bold tracking-tight text-white sm:text-[17px]">
+            Cloud<span className="text-[#A78BFA]">Shield</span>
           </span>
         </Link>
 
-        <div className="public-nav-links">
-          <NavLink
-            to="/platform"
-            className={({ isActive }) =>
-              `public-nav-link${isActive ? " active" : ""}`
-            }
-          >
-            Platform
-          </NavLink>
-
-          <NavLink
-            to="/security"
-            className={({ isActive }) =>
-              `public-nav-link${isActive ? " active" : ""}`
-            }
-          >
-            Security
-          </NavLink>
-
-          <NavLink
-            to="/docs"
-            className={({ isActive }) =>
-              `public-nav-link${isActive ? " active" : ""}`
-            }
-          >
-            Documentation
-          </NavLink>
+        {/* Center Navigation Links */}
+        <div className="order-3 flex w-full items-center justify-center gap-6 border-t border-[#A78BFA]/10 pt-2.5 md:order-2 md:w-auto md:gap-9 md:border-t-0 md:pt-0">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `relative py-1 text-[13px] font-medium transition-colors duration-200 ${
+                  isActive
+                    ? "text-white after:scale-x-100"
+                    : "text-white/65 hover:text-white after:scale-x-0 hover:after:scale-x-100"
+                } after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:rounded-full after:bg-gradient-to-r after:from-[#8B5CF6] after:to-[#C084FC] after:transition-transform after:duration-200`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </div>
 
-        <div className="public-nav-actions">
+        {/* Auth / App Actions */}
+        <div className="order-2 flex shrink-0 items-center gap-2 md:order-3 sm:gap-2.5">
           {isLoggedIn ? (
             <>
               <button
                 type="button"
-                className="public-nav-btn secondary"
                 onClick={signOut}
+                className="inline-flex h-8 cursor-pointer items-center justify-center rounded-full border border-[#A78BFA]/25 bg-white/[0.03] px-3 text-[11px] font-semibold text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A78BFA]/60 hover:bg-[#8B5CF6]/15 hover:text-white sm:h-9 sm:px-5 sm:text-[13px]"
               >
                 Sign out
               </button>
 
-              <Link to="/dashboard" className="public-nav-btn primary">
-                Dashboard <ArrowIcon />
+              <Link
+                to="/dashboard"
+                className="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-[#C084FC]/30 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] px-3 text-[11px] font-semibold text-white shadow-[0_4px_20px_rgba(139,92,246,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(139,92,246,0.55)] sm:h-9 sm:gap-1.5 sm:px-5 sm:text-[13px]"
+              >
+                Dashboard
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </>
           ) : (
             <>
-              <Link to="/login" className="public-nav-btn secondary">
+              <Link
+                to="/login"
+                className="inline-flex h-8 items-center justify-center rounded-full border border-[#A78BFA]/30 bg-[#0B0914]/80 px-3 text-[11px] font-semibold text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A78BFA]/70 hover:bg-[#8B5CF6]/15 hover:text-white sm:h-9 sm:px-5 sm:text-[13px]"
+              >
                 Sign in
               </Link>
 
-              <Link to="/register" className="public-nav-btn primary">
-                Get started <ArrowIcon />
+              <Link
+                to="/register"
+                className="inline-flex h-8 items-center justify-center gap-1 rounded-full border border-[#C084FC]/30 bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] px-3 text-[11px] font-semibold text-white shadow-[0_4px_20px_rgba(139,92,246,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(139,92,246,0.55)] sm:h-9 sm:gap-1.5 sm:px-5 sm:text-[13px]"
+              >
+                Get started
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </>
           )}
         </div>
       </nav>
-    </>
+    </header>
   );
 }

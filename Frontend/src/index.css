@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   color: #ffffff;
   background: #08070d;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -17,4 +21,67 @@ body,
 
 body {
   min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-italic {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+}
+
+@keyframes cs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cs-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes cs-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-cs-fade-up {
+  animation: cs-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cs-float {
+  animation: cs-float-slow 8s ease-in-out infinite;
+}
+
+.animate-cs-twinkle {
+  animation: cs-twinkle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-cs-fade-up,
+  .animate-cs-float,
+  .animate-cs-twinkle {
+    animation: none;
+  }
 }
