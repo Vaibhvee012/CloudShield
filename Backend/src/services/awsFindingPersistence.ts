@@ -5,7 +5,10 @@ import {
   scanUserAWSSecurity,
 } from "./securityScanner";
 import { getAWSClientsFromConnection } from "./awsConnectionService";
-import { syncUserAWSResources } from "./awsResourcePersistence";
+import {
+  getActiveAWSConnection,
+  syncUserAWSResources,
+} from "./awsResourcePersistence";
 import { sendFindingNotification } from "./findingNotificationService";
 
 const getRemediationDetails = (finding: {
@@ -238,18 +241,12 @@ export const syncAWSSecurityFindings = async () => {
 export const syncUserAWSSecurityFindings = async (
   connectionId: string
 ) => {
-  const connection = await prisma.aWSConnection.findUnique({
-    where: {
-      id: connectionId,
-    },
-  });
-
-  if (!connection) {
-    throw new Error("AWS connection not found");
-  }
+  const connection = await getActiveAWSConnection(connectionId);
 
   // Refresh this connection's resources before mapping findings.
   await syncUserAWSResources(connectionId);
+
+  await getActiveAWSConnection(connectionId);
 
   const clients = await getAWSClientsFromConnection({
     roleArn: connection.roleArn,
@@ -257,6 +254,7 @@ export const syncUserAWSSecurityFindings = async (
   });
 
  const findings = await scanUserAWSSecurity(clients);
+await getActiveAWSConnection(connectionId);
 const syncedFindings = [];
 
 const notificationsToSend: Array<{
@@ -444,6 +442,7 @@ await prisma.aWSConnection.update({
 });
 
 // Send notifications only after finding persistence succeeds.
+await getActiveAWSConnection(connectionId);
 for (const notification of notificationsToSend) {
   await sendFindingNotification({
     userId: connection.userId,

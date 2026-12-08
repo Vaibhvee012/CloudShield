@@ -5,6 +5,7 @@ import {
   TOKEN_KEY,
   USER_KEY,
   connectAWS,
+  disconnectAWS,
   getAuditLogs,
   getFindings,
   navigation,
@@ -84,6 +85,19 @@ describe("requests", () => {
     expect(init.method).toBe("POST");
     expect(init.headers["Content-Type"]).toBe("application/json");
     expect(JSON.parse(init.body ?? "{}")).toEqual(connection);
+  });
+
+  it("disconnects an encoded AWS connection with the authenticated request helper", async () => {
+    localStorage.setItem(TOKEN_KEY, "my-token");
+    fetchMock.mockResolvedValue(jsonResponse({ success: true }));
+
+    await disconnectAWS("connection/id with spaces");
+
+    const [url, init] = lastCall();
+
+    expect(url).toMatch(/\/aws\/connections\/connection%2Fid%20with%20spaces$/);
+    expect(init.method).toBe("DELETE");
+    expect(init.headers.Authorization).toContain("Bearer ");
   });
 
   it("builds the audit log query from the filters that are set", async () => {

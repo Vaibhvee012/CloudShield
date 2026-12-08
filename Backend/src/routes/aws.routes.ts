@@ -1,5 +1,6 @@
 
 import { Router, Response } from "express";
+import { z } from "zod";
 import prisma from "../lib/prisma";
 import { connectAWS } from "../controllers/awsConnection.controller";
 import {
@@ -11,6 +12,7 @@ import { audit, AuditAction } from "../lib/auditLog";
 import { checkScoreRiskNotification } from "../services/scoreRiskNotificationService";
 
 const router = Router();
+const connectionIdSchema = z.string().cuid();
 
 router.use(authenticate);
 
@@ -342,27 +344,39 @@ router.delete(
         });
       }
 
+      const userId = req.user.userId;
       const connectionId = req.params.connectionId;
 
-      if (typeof connectionId !== "string" || !connectionId.trim()) {
+      const validation = connectionIdSchema.safeParse(connectionId);
+
+      if (!validation.success) {
+        await audit(req, AuditAction.AWS_DISCONNECT, "FAILURE", {
+          targetType: "AWSConnection",
+          targetId: typeof connectionId === "string" ? connectionId : "",
+          metadata: { reason: "invalid_connection_id" },
+        });
+
         return res.status(400).json({
           success: false,
           message: "Invalid AWS connection ID",
         });
       }
 
-      const connection = await prisma.aWSConnection.findFirst({
-        where: {
-          id: connectionId,
-          userId: req.user.userId,
-        },
-        select: { id: true },
+      const deleted = await prisma.$transaction(async (transaction) => {
+        const result = await transaction.aWSConnection.deleteMany({
+          where: {
+            id: validation.data,
+            userId,
+          },
+        });
+
+        return result.count === 1;
       });
 
-      if (!connection) {
+      if (!deleted) {
         await audit(req, AuditAction.AWS_DISCONNECT, "DENIED", {
           targetType: "AWSConnection",
-          targetId: connectionId,
+          targetId: validation.data,
           metadata: { reason: "not_found_or_not_owned" },
         });
 
@@ -372,13 +386,9 @@ router.delete(
         });
       }
 
-      await prisma.aWSConnection.delete({
-        where: { id: connection.id },
-      });
-
       await audit(req, AuditAction.AWS_DISCONNECT, "SUCCESS", {
         targetType: "AWSConnection",
-        targetId: connection.id,
+        targetId: validation.data,
       });
 
       return res.json({

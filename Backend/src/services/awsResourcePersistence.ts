@@ -52,22 +52,37 @@ export const syncAWSResources = async () => {
   return resources;
 };
 
-export const syncUserAWSResources = async (
-  connectionId: string
-) => {
+export const getActiveAWSConnection = async (connectionId: string) => {
   const connection = await prisma.aWSConnection.findUnique({
-    where: {
-      id: connectionId,
+    where: { id: connectionId },
+    select: {
+      id: true,
+      accountId: true,
+      roleArn: true,
+      region: true,
+      userId: true,
+      status: true,
     },
   });
 
-  if (!connection) {
-    throw new Error("AWS connection not found");
+  if (!connection || connection.status !== "CONNECTED") {
+    throw new Error("AWS connection is no longer active");
   }
+
+  return connection;
+};
+
+export const syncUserAWSResources = async (
+  connectionId: string
+) => {
+  await getActiveAWSConnection(connectionId);
 
   const resources = await discoverUserAWSResources(
     connectionId
   );
+
+  // A disconnect during discovery must not start a new persistence phase.
+  await getActiveAWSConnection(connectionId);
 
   const discoveredIds = resources.map(
     (resource) =>

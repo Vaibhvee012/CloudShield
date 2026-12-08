@@ -523,6 +523,100 @@ describe("the audit trail", () => {
   });
 });
 
+describe("AWS connection disconnection", () => {
+  it("only lets the owner delete a connection and cascades its synchronized data", async () => {
+    const account = await seedAccount(
+      `disconnect${stamp}`,
+      a.userId,
+      "444444444444",
+      ["disconnect-bucket"],
+      [{ suffix: "one", severity: "HIGH", withRemediation: true }]
+    );
+    const connectionPath = `/aws/connections/${encode(account.connectionId)}`;
+
+    const blocked = await api(b.token).delete(connectionPath);
+
+    expect(blocked.status).toBe(404);
+    expect(
+      await prisma.aWSConnection.findUnique({
+        where: { id: account.connectionId },
+      })
+    ).not.toBeNull();
+
+    const disconnected = await api(a.token).delete(connectionPath);
+
+    expect(disconnected.status).toBe(200);
+    expect(disconnected.body).toEqual({
+      success: true,
+      message: "AWS connection disconnected successfully",
+    });
+
+    expect(
+      await prisma.aWSConnection.findUnique({
+        where: { id: account.connectionId },
+      })
+    ).toBeNull();
+    expect(
+      await prisma.resource.findUnique({
+        where: { id: account.resourceIds[0] },
+      })
+    ).toBeNull();
+    expect(
+      await prisma.finding.findUnique({
+        where: { id: account.findingIds[0] },
+      })
+    ).toBeNull();
+    expect(
+      await prisma.remediationAction.findUnique({
+        where: { findingId: account.findingIds[0] },
+      })
+    ).toBeNull();
+
+    expect(
+      await prisma.aWSConnection.findUnique({
+        where: { id: seedA.connectionId },
+      })
+    ).not.toBeNull();
+    expect(
+      await prisma.aWSConnection.findUnique({
+        where: { id: seedB.connectionId },
+      })
+    ).not.toBeNull();
+
+    const successfulAudit = await prisma.auditLog.findFirst({
+      where: {
+        userId: a.userId,
+        action: "AWS_DISCONNECT",
+        outcome: "SUCCESS",
+        targetId: account.connectionId,
+      },
+    });
+    const deniedAudit = await prisma.auditLog.findFirst({
+      where: {
+        userId: b.userId,
+        action: "AWS_DISCONNECT",
+        outcome: "DENIED",
+        targetId: account.connectionId,
+      },
+    });
+
+    expect(successfulAudit).not.toBeNull();
+    expect(deniedAudit).not.toBeNull();
+  });
+
+  it("rejects malformed connection IDs and unauthenticated requests", async () => {
+    const invalid = await api(a.token).delete("/aws/connections/not-a-cuid");
+    const unauthenticated = await send(
+      "delete",
+      `/aws/connections/${encode(seedA.connectionId)}`
+    );
+
+    expect(invalid.status).toBe(400);
+    expect(invalid.body.message).toBe("Invalid AWS connection ID");
+    expect(unauthenticated.status).toBe(401);
+  });
+});
+
 describe("AI rate limit", () => {
   beforeAll(() => {
     process.env.TEST_RATE_LIMITS = "on";

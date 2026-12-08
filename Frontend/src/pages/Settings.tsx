@@ -1,21 +1,24 @@
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   Bell,
   Cloud,
   KeyRound,
+  LoaderCircle,
   Palette,
   Settings as SettingsIcon,
   Shield,
   User,
+  X,
 } from "lucide-react";
 
 import { useApiData } from "../hooks/useApiData";
 
 import {
   getAWSConnections,
+  disconnectAWS,
   getNotificationPreferences,
   updateNotificationPreferences,
   getNotificationHistory,
@@ -80,6 +83,67 @@ function Settings() {
     getAWSConnections,
     "Failed to load AWS connections"
   );
+  const [connectionToDisconnect, setConnectionToDisconnect] =
+    useState<AWSConnectionRow | null>(null);
+  const [disconnecting, setDisconnecting] = useState(false);
+  const [disconnectError, setDisconnectError] = useState("");
+  const [disconnectSuccess, setDisconnectSuccess] = useState("");
+  const disconnectingRef = useRef(false);
+  const disconnectTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const cancelDisconnectRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!connectionToDisconnect) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    cancelDisconnectRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !disconnectingRef.current) {
+        setConnectionToDisconnect(null);
+        setDisconnectError("");
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+
+      if (disconnectTriggerRef.current?.isConnected) {
+        disconnectTriggerRef.current.focus();
+      }
+    };
+  }, [connectionToDisconnect]);
+
+  const handleDisconnect = async () => {
+    if (!connectionToDisconnect || disconnectingRef.current) return;
+
+    disconnectingRef.current = true;
+    setDisconnecting(true);
+    setDisconnectError("");
+    setDisconnectSuccess("");
+
+    try {
+      await disconnectAWS(connectionToDisconnect.id);
+      setConnectionToDisconnect(null);
+      setDisconnectSuccess(
+        `AWS account ${connectionToDisconnect.accountId} was disconnected.`
+      );
+      reloadConnections();
+    } catch (error) {
+      setDisconnectError(
+        error instanceof Error
+          ? error.message
+          : "Failed to disconnect AWS account. Please try again."
+      );
+    } finally {
+      disconnectingRef.current = false;
+      setDisconnecting(false);
+    }
+  };
 
   // Notification state
   const [preferences, setPreferences] =
@@ -426,38 +490,70 @@ function Settings() {
             {connections.map((connection) => (
               <div
                 key={connection.id}
-                className="flex flex-col gap-2 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-medium text-white">
-                      Account {connection.accountId}
-                    </p>
+                <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-medium text-white">
+                        Account {connection.accountId}
+                      </p>
 
-                    <span
-                      className={`rounded-lg px-2.5 py-1 text-[10px] font-semibold uppercase ${
-                        connection.status === "CONNECTED"
-                          ? "bg-[#22C55E]/10 text-[#22C55E]"
-                          : "bg-white/5 text-gray-400"
-                      }`}
-                    >
-                      {connection.status.toLowerCase()}
-                    </span>
+                      <span
+                        className={`rounded-lg px-2.5 py-1 text-[10px] font-semibold uppercase ${
+                          connection.status === "CONNECTED"
+                            ? "bg-[#22C55E]/10 text-[#22C55E]"
+                            : "bg-white/5 text-gray-400"
+                        }`}
+                      >
+                        {connection.status.toLowerCase()}
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-xs text-gray-600">
+                      Region {connection.region}
+                    </p>
                   </div>
 
-                  <p className="mt-1 text-xs text-gray-600">
-                    Region {connection.region}
+                  <p className="text-xs text-gray-500">
+                    {connection.lastSyncAt
+                      ? `Last scan ${formatDate(connection.lastSyncAt)}`
+                      : "Not scanned yet"}
                   </p>
                 </div>
 
-                <p className="text-xs text-gray-500">
-                  {connection.lastSyncAt
-                    ? `Last scan ${formatDate(connection.lastSyncAt)}`
-                    : "Not scanned yet"}
-                </p>
+                {connection.status === "CONNECTED" && (
+                  <button
+                    ref={
+                      connectionToDisconnect?.id === connection.id
+                        ? disconnectTriggerRef
+                        : undefined
+                    }
+                    type="button"
+                    onClick={(event) => {
+                      disconnectTriggerRef.current = event.currentTarget;
+                      setDisconnectError("");
+                      setDisconnectSuccess("");
+                      setConnectionToDisconnect(connection);
+                    }}
+                    className="w-full rounded-lg border border-red-500/25 px-3 py-2 text-xs font-medium text-red-300 transition hover:border-red-400/50 hover:bg-red-500/5 sm:w-auto"
+                    aria-label={`Disconnect AWS account ${connection.accountId}`}
+                  >
+                    Disconnect
+                  </button>
+                )}
               </div>
             ))}
           </div>
+        )}
+
+        {disconnectSuccess && (
+          <p
+            role="status"
+            className="border-t border-green-500/10 px-6 py-3 text-sm text-green-300"
+          >
+            {disconnectSuccess}
+          </p>
         )}
       </section>
 
@@ -664,6 +760,136 @@ function Settings() {
           </div>
         )}
       </section>
+
+      {connectionToDisconnect && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => {
+            if (!disconnecting) setConnectionToDisconnect(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="disconnect-aws-title"
+            aria-describedby="disconnect-aws-description"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => {
+              if (event.key !== "Tab") return;
+
+              const focusable = event.currentTarget.querySelectorAll<
+                HTMLButtonElement
+              >("button:not(:disabled)");
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+              } else if (
+                !event.shiftKey &&
+                document.activeElement === last
+              ) {
+                event.preventDefault();
+                first?.focus();
+              }
+            }}
+            className="w-full max-w-lg rounded-2xl border border-violet-500/30 bg-[#0B0914] p-6 shadow-[0_0_60px_-10px_rgba(139,92,246,0.35)]"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2
+                  id="disconnect-aws-title"
+                  className="text-lg font-semibold text-white"
+                >
+                  Disconnect AWS Account?
+                </h2>
+                <p
+                  id="disconnect-aws-description"
+                  className="mt-2 text-sm leading-6 text-gray-400"
+                >
+                  Are you sure you want to disconnect AWS account{" "}
+                  <span className="font-medium text-white">
+                    {connectionToDisconnect.accountId}
+                  </span>{" "}
+                  from CloudShield?
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setConnectionToDisconnect(null)}
+                disabled={disconnecting}
+                aria-label="Close disconnect confirmation"
+                className="rounded-lg p-1.5 text-gray-500 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-xs leading-5 text-gray-400">
+              <li>
+                CloudShield will stop accessing and synchronizing this AWS
+                account.
+              </li>
+              <li>
+                Its connection and associated synchronized data will be
+                removed from CloudShield, subject to the existing data
+                retention policy.
+              </li>
+              <li>
+                Your AWS resources, IAM user, IAM role, and AWS permissions
+                will not be modified.
+              </li>
+              <li>You can connect another AWS account later.</li>
+            </ul>
+
+            {disconnectError && (
+              <p
+                role="alert"
+                className="mt-4 rounded-lg border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-300"
+              >
+                {disconnectError}
+              </p>
+            )}
+
+            {disconnecting && (
+              <p
+                role="status"
+                className="mt-4 flex items-center gap-2 text-sm text-violet-200"
+              >
+                <LoaderCircle size={16} className="animate-spin" />
+                Disconnecting AWS account...
+              </p>
+            )}
+
+            <div className="mt-6 flex flex-col-reverse justify-end gap-3 sm:flex-row">
+              <button
+                ref={cancelDisconnectRef}
+                type="button"
+                onClick={() => {
+                  setConnectionToDisconnect(null);
+                  setDisconnectError("");
+                }}
+                disabled={disconnecting}
+                className="rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-gray-300 transition hover:border-white/20 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleDisconnect}
+                disabled={disconnecting}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {disconnecting && (
+                  <LoaderCircle size={16} className="animate-spin" />
+                )}
+                {disconnecting ? "Disconnecting..." : "Disconnect Account"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Notification History */}
       <section className="rounded-2xl border border-white/10 bg-[#0B0914]">
